@@ -1,34 +1,21 @@
 package edu.fiuba.algo3.vistas;
 
-import edu.fiuba.algo3.modelo.terreno.*;
-import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-import java.util.Map;
-
 public class VistaCasilla extends StackPane {
-    private static  int TAMANIO = 70;
-    private static final Map<Class<? extends Terreno>, Color> COLORES_TERRENO = Map.of(
-            Suelo.class, Color.BEIGE,
-            Montana.class, Color.DIMGRAY,
-            Edificio.class, Color.STEELBLUE,
-            Agua.class, Color.DEEPSKYBLUE,
-            Acido.class, Color.YELLOWGREEN
-    );
+    private static final int TAMANIO = 70;
 
-    private final Casilla casilla;
     private final int fila;
     private final int columna;
     private final Rectangle fondo;
     private final Label etiquetaTerreno;
     private final Label etiquetaUnidad;
 
-    public VistaCasilla(Casilla casilla, int fila, int columna) {
-        this.casilla = casilla;
+    public VistaCasilla(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
 
@@ -43,21 +30,17 @@ public class VistaCasilla extends StackPane {
         this.etiquetaUnidad.setStyle("-fx-font-weight: bold; -fx-font-size: 12px;");
 
         this.getChildren().addAll(this.fondo, this.etiquetaTerreno, this.etiquetaUnidad);
-        this.actualizar();
     }
 
-    public void actualizar() {
-        Terreno terreno = this.casilla.getTerreno();
-        this.fondo.setFill(COLORES_TERRENO.getOrDefault(terreno.getClass(), Color.BEIGE));
-        this.etiquetaTerreno.setText(terreno.getClass().getSimpleName());
+    public void mostrarSuelo()    { this.actualizarTerreno(Color.BEIGE, "Suelo"); }
+    public void mostrarMontana()  { this.actualizarTerreno(Color.DIMGRAY, "Montaña"); }
+    public void mostrarEdificio() { this.actualizarTerreno(Color.STEELBLUE, "Edificio"); }
+    public void mostrarAgua()     { this.actualizarTerreno(Color.DEEPSKYBLUE, "Agua"); }
+    public void mostrarAcido()    { this.actualizarTerreno(Color.YELLOWGREEN, "Ácido"); }
 
-        if (this.casilla.estaOcupada()) {
-            String nombre = this.casilla.getUnidad().getClass().getSimpleName();
-            int vida = this.casilla.getUnidad().getVidaActual();
-            this.etiquetaUnidad.setText(nombre + " (" + vida + ")");
-        } else {
-            this.etiquetaUnidad.setText("");
-        }
+    private void actualizarTerreno(Color color, String nombre) {
+        this.fondo.setFill(color);
+        this.etiquetaTerreno.setText(nombre);
     }
 
     public int getFila() {
@@ -66,9 +49,5 @@ public class VistaCasilla extends StackPane {
 
     public int getColumna() {
         return this.columna;
-    }
-
-    public Casilla getCasilla() {
-        return this.casilla;
     }
 }

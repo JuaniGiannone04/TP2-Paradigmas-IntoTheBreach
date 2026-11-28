@@ -22,4 +22,8 @@ public class Agua implements Terreno {
     public Terreno recibirDanio(int danio) {
         return this;
     }
+    @Override
+    public void aceptar(VisitanteTerreno visitante) {
+        visitante.visitarAgua();
+    }
 }

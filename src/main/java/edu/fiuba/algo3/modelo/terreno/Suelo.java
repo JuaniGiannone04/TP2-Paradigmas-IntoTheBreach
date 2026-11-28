@@ -22,4 +22,8 @@ public class Suelo implements Terreno {
     public Terreno recibirDanio(int danio) {
         return this;
     }
+    @Override
+    public void aceptar(VisitanteTerreno visitante) {
+        visitante.visitarSuelo();
+    }
 }

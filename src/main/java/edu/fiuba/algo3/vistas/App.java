@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.controllers.ControladorTablero;
 import edu.fiuba.algo3.modelo.Juego;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -12,10 +13,9 @@ public class App extends Application {
     public void start(Stage stage) {
         Juego juego = new Juego();
         GeneradorVistaTablero generadorVista = new GeneradorVistaTablero();
-        VistaTablero vistaTablero = generadorVista.generar(juego.getTablero());
+        ControladorTablero controladorTablero = generadorVista.generar(juego.getTablero());
 
-        Scene scene = new Scene(new StackPane(vistaTablero), 800, 650);
-        stage.setTitle("Into the Breach - Tablero");
+        Scene scene = new Scene(new StackPane(controladorTablero.getVista()), 800, 650);
         stage.setScene(scene);
         stage.show();
     }

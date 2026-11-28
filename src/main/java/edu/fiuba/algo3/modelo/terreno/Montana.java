@@ -22,4 +22,8 @@ public class Montana implements Terreno {
     public Terreno recibirDanio(int danio) {
         return this; // Es indestructible
     }
+    @Override
+    public void aceptar(VisitanteTerreno visitante) {
+        visitante.visitarMontana();
+    }
 }

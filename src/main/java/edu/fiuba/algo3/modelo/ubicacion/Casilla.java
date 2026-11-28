@@ -2,6 +2,7 @@ package edu.fiuba.algo3.modelo.ubicacion;
 
 import edu.fiuba.algo3.modelo.arma.Ataque;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
+import edu.fiuba.algo3.modelo.terreno.VisitanteTerreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 
 import java.util.EnumMap;
@@ -237,4 +238,10 @@ public class Casilla implements Celda {
     public boolean puedeSerAtravesadaPor(Unidad unidad) {
         return this.puedeSerOcupadaPor(unidad);
     }
+    public void aceptarVisitanteTerreno(VisitanteTerreno visitante) {
+        this.terreno.aceptar(visitante);
+    }
+
+
+
 }

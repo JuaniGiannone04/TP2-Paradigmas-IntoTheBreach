@@ -7,4 +7,5 @@ public interface Terreno {
     boolean bloqueaDisparoDirecto();
     void aplicarEfecto(Unidad unidad);
     Terreno recibirDanio(int danio);
+    void aceptar(VisitanteTerreno visitante);
 }

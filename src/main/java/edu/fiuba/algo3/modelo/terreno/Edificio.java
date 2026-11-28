@@ -33,4 +33,8 @@ public class Edificio implements Terreno {
         }
         return this;
     }
+    @Override
+    public void aceptar(VisitanteTerreno visitante) {
+        visitante.visitarEdificio();
+    }
 }
