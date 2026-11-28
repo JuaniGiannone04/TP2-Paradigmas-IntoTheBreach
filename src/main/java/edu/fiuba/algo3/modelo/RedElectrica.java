@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo;
 
 public class RedElectrica {
+    private static final int ENERGIA_MAXIMA = 5;
     private int energia;
 
     public RedElectrica(int energiaInicial) {
@@ -17,5 +18,9 @@ public class RedElectrica {
 
     public boolean estaDestruida() {
         return this.energia == 0;
+    }
+
+    public int getEnergiaMaxima() {
+        return ENERGIA_MAXIMA;
     }
 }
