@@ -32,7 +32,7 @@ public class VistaMech extends VistaUnidad {
 
 
     public void seleccionar() {
-        this.setStyle("-fx-border-color: gold; -fx-border-width: 3;");
+        this.setStyle("-fx-border-color: #7dd3fc; -fx-border-width: 3;");
     }
 
     public void deseleccionar() {
