@@ -106,4 +106,8 @@ public class Mech implements Unidad {
     public void abandonarCasilla() {
         this.estadoAtaque = new PuedeAtacar();
     }
+    @Override
+    public int getMovimientoMaximo() {
+        return this.movimientoMaximo;
+    }
 }

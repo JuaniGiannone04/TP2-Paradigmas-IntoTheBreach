@@ -14,6 +14,22 @@ public class ControladorCasilla implements VisitanteTerreno {
         this.actualizar();
     }
 
+    public void conectarCon(ControladorTablero controladorTablero) {
+        this.vista.setOnMouseClicked(evento -> controladorTablero.alHacerClickEn(this.casilla));
+    }
+
+
+    public void resaltarMovimiento() {
+        this.vista.resaltarMovimiento();
+    }
+
+    public void resaltarSeleccion() {
+        this.vista.resaltarSeleccion();
+    }
+
+    public void quitarResaltado() {
+        this.vista.quitarResaltado();
+    }
     public void actualizar() {
         this.casilla.aceptarVisitanteTerreno(this);
     }

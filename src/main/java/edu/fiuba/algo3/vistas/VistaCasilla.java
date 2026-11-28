@@ -1,47 +1,65 @@
 package edu.fiuba.algo3.vistas;
 
 import javafx.geometry.Pos;
-import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Polygon;
+
+import java.io.InputStream;
 
 public class VistaCasilla extends StackPane {
-    private static final int TAMANIO = 70;
-
+    private static final double ANCHO_SPRITE = 64;
+    private static final double ALTO_TILE = 32;
+    private static final double ALTO_SPRITE = 48;
     private final int fila;
     private final int columna;
-    private final Rectangle fondo;
-    private final Label etiquetaTerreno;
-    private final Label etiquetaUnidad;
+    private final ImageView imagenTerreno;
+    private final Polygon resaltado;
+    private final ImageView imagenUnidad;
+
+    private static final Image IMG_SUELO = cargarImagen("/imagenes/terreno/suelo.png");
+    private static final Image IMG_MONTANA = cargarImagen("/imagenes/terreno/montana.png");
+    private static final Image IMG_EDIFICIO = cargarImagen("/imagenes/terreno/Edificio.png");
+    private static final Image IMG_AGUA = cargarImagen("/imagenes/terreno/agua.png");
+    private static final Image IMG_ACIDO = cargarImagen("/imagenes/terreno/acido.png");
 
     public VistaCasilla(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
 
-        this.fondo = new Rectangle(TAMANIO, TAMANIO);
-        this.fondo.setStroke(Color.DARKSLATEGRAY);
+        this.imagenTerreno = new ImageView();
+        this.imagenTerreno.setPickOnBounds(false);
+        this.imagenUnidad = new ImageView();
+        this.resaltado = new Polygon(
+                ANCHO_SPRITE / 2.0, 0.0,           // Arriba
+                ANCHO_SPRITE, ALTO_TILE / 2.0,     // Derecha
+                ANCHO_SPRITE / 2.0, ALTO_TILE,     // Abajo
+                0.0, ALTO_TILE / 2.0             // Izquierda
+        );
+        this.resaltado.setMouseTransparent(true);
+        this.resaltado.setVisible(false);
+        StackPane.setAlignment(this.resaltado, Pos.TOP_CENTER);
+        this.imagenUnidad.setMouseTransparent(true);
+        StackPane.setAlignment(this.imagenUnidad, Pos.TOP_CENTER);
 
-        this.etiquetaTerreno = new Label();
-        this.etiquetaTerreno.setStyle("-fx-font-size: 10px; -fx-text-fill: #333333;");
-        StackPane.setAlignment(this.etiquetaTerreno, Pos.TOP_LEFT);
 
-        this.etiquetaUnidad = new Label();
-        this.etiquetaUnidad.setStyle("-fx-font-weight: bold; -fx-font-size: 12px;");
+        this.getChildren().addAll(this.imagenTerreno, this.resaltado, this.imagenUnidad);    }
 
-        this.getChildren().addAll(this.fondo, this.etiquetaTerreno, this.etiquetaUnidad);
+    private static Image cargarImagen(String ruta) {
+        InputStream stream = VistaCasilla.class.getResourceAsStream(ruta);
+        if (stream == null) {
+            throw new IllegalArgumentException("No se encontró la imagen: " + ruta);
+        }
+        return new Image(stream, ANCHO_SPRITE, ALTO_SPRITE, true, false);
     }
 
-    public void mostrarSuelo()    { this.actualizarTerreno(Color.BEIGE, "Suelo"); }
-    public void mostrarMontana()  { this.actualizarTerreno(Color.DIMGRAY, "Montaña"); }
-    public void mostrarEdificio() { this.actualizarTerreno(Color.STEELBLUE, "Edificio"); }
-    public void mostrarAgua()     { this.actualizarTerreno(Color.DEEPSKYBLUE, "Agua"); }
-    public void mostrarAcido()    { this.actualizarTerreno(Color.YELLOWGREEN, "Ácido"); }
-
-    private void actualizarTerreno(Color color, String nombre) {
-        this.fondo.setFill(color);
-        this.etiquetaTerreno.setText(nombre);
-    }
+    public void mostrarSuelo()    { this.imagenTerreno.setImage(IMG_SUELO); }
+    public void mostrarMontana()  { this.imagenTerreno.setImage(IMG_MONTANA); }
+    public void mostrarEdificio() { this.imagenTerreno.setImage(IMG_EDIFICIO); }
+    public void mostrarAgua()     { this.imagenTerreno.setImage(IMG_AGUA); }
+    public void mostrarAcido()    { this.imagenTerreno.setImage(IMG_ACIDO); }
 
     public int getFila() {
         return this.fila;
@@ -49,5 +67,18 @@ public class VistaCasilla extends StackPane {
 
     public int getColumna() {
         return this.columna;
+    }
+    public void resaltarMovimiento() {
+        this.resaltado.setFill(Color.rgb(80, 220, 120, 0.40));
+        this.resaltado.setStroke(Color.LIMEGREEN);
+        this.resaltado.setVisible(true);
+    }
+    public void resaltarSeleccion() {
+        this.resaltado.setFill(Color.rgb(255, 215, 0, 0.35));
+        this.resaltado.setStroke(Color.GOLD);
+        this.resaltado.setVisible(true);
+    }
+    public void quitarResaltado() {
+        this.resaltado.setVisible(false);
     }
 }

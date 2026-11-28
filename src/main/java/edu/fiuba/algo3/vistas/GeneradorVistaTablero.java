@@ -6,7 +6,9 @@ import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GeneradorVistaTablero {
     private static final int DIMENSION = 8;
@@ -14,7 +16,7 @@ public class GeneradorVistaTablero {
     public ControladorTablero generar(Tablero tablero) {
         List<Casilla> casillas = tablero.obtenerCasillas();
         List<VistaCasilla> vistas = new ArrayList<>();
-        List<ControladorCasilla> controladores = new ArrayList<>();
+        Map<Casilla, ControladorCasilla> controladores = new LinkedHashMap<>();
 
         for (int i = 0; i < casillas.size(); i++) {
             int fila = i / DIMENSION;
@@ -25,10 +27,10 @@ public class GeneradorVistaTablero {
             ControladorCasilla controlador = new ControladorCasilla(casillaModelo, vistaCasilla);
 
             vistas.add(vistaCasilla);
-            controladores.add(controlador);
+            controladores.put(casillaModelo, controlador);
         }
 
         VistaTablero vistaTablero = new VistaTablero(vistas);
-        return new ControladorTablero(vistaTablero, controladores);
+        return new ControladorTablero(tablero, vistaTablero, controladores);
     }
 }

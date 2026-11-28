@@ -17,4 +17,5 @@ public interface Unidad {
     default void darPaso() {}
     default int guardarPasos() { return 0; }
     default void restaurarPasos(int pasos) {}
+    int getMovimientoMaximo();
 }

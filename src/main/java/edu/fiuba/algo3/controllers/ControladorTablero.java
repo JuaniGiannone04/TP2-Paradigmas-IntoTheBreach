@@ -1,20 +1,58 @@
 package edu.fiuba.algo3.controllers;
 
-
+import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.vistas.VistaTablero;
+
 import java.util.List;
+import java.util.Map;
 
 public class ControladorTablero {
+    private final Tablero tablero;
     private final VistaTablero vistaTablero;
-    private final List<ControladorCasilla> controladores;
+    private final Map<Casilla, ControladorCasilla> controladoresPorCasilla;
+    private Casilla casillaSeleccionada;
 
-    public ControladorTablero(VistaTablero vistaTablero, List<ControladorCasilla> controladores) {
+    public ControladorTablero(Tablero tablero, VistaTablero vistaTablero, Map<Casilla, ControladorCasilla> controladoresPorCasilla) {
+        this.tablero = tablero;
         this.vistaTablero = vistaTablero;
-        this.controladores = controladores;
+        this.controladoresPorCasilla = controladoresPorCasilla;
+
+        for (ControladorCasilla controlador : this.controladoresPorCasilla.values()) {
+            controlador.conectarCon(this);
+        }
+    }
+
+    public void alHacerClickEn(Casilla casilla) {
+        this.limpiarResaltados();
+
+        if (casilla == this.casillaSeleccionada) {
+            this.casillaSeleccionada = null;
+            return;
+        }
+
+        List<Casilla> alcanzables = this.tablero.casillasAlcanzablesDesde(casilla);
+        if (alcanzables.isEmpty()) {
+            this.casillaSeleccionada = null;
+            return;
+        }
+
+        this.casillaSeleccionada = casilla;
+        this.controladoresPorCasilla.get(casilla).resaltarSeleccion();
+
+        for (Casilla destino : alcanzables) {
+            this.controladoresPorCasilla.get(destino).resaltarMovimiento();
+        }
+    }
+
+    private void limpiarResaltados() {
+        for (ControladorCasilla controlador : this.controladoresPorCasilla.values()) {
+            controlador.quitarResaltado();
+        }
     }
 
     public void actualizar() {
-        for (ControladorCasilla controlador : this.controladores) {
+        for (ControladorCasilla controlador : this.controladoresPorCasilla.values()) {
             controlador.actualizar();
         }
     }

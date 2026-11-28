@@ -19,7 +19,13 @@ public class Tablero {
     public int cantidadInicialDeEdificios() {
         return this.cantidadInicialDeEdificios;
     }
-
+    public List<Casilla> casillasAlcanzablesDesde(Casilla origen) {
+        if (!origen.estaOcupada()) {
+            return Collections.emptyList();
+        }
+        Unidad unidad = origen.getUnidad();
+        return this.casillasAlcanzablesDesde(origen, unidad, unidad.getMovimientoMaximo());
+    }
     public List<Casilla> casillasAlcanzablesDesde(Casilla origen, Unidad unidad, int alcance) {
 
         List<Casilla> alcanzables = new ArrayList<>();
@@ -55,6 +61,7 @@ public class Tablero {
 
         return alcanzables;
     }
+
 
     public Casilla getCasillaInicial() {
         return this.casillas.get(0);
