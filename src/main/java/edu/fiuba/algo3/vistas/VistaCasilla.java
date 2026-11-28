@@ -2,6 +2,7 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.terreno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.unidad.Unidad;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -26,6 +27,7 @@ public class VistaCasilla extends StackPane {
     private final Rectangle fondo;
     private final Label etiquetaTerreno;
     private final Label etiquetaUnidad;
+    private VistaUnidad vistaUnidad;
 
     public VistaCasilla(Casilla casilla, int fila, int columna) {
         this.casilla = casilla;
@@ -70,5 +72,30 @@ public class VistaCasilla extends StackPane {
 
     public Casilla getCasilla() {
         return this.casilla;
+    }
+
+    public Unidad getUnidadModelo() {
+        return this.casilla.getUnidad();
+    }
+
+    public void alHacerClick(Runnable accion) {
+        this.setOnMouseClicked(e -> accion.run());
+    }
+
+    public void ponerUnidad(VistaUnidad unidad) {
+        quitarUnidad();
+        this.vistaUnidad = unidad;
+        this.getChildren().add(unidad);
+    }
+
+    public VistaUnidad quitarUnidad() {
+        VistaUnidad retirada = this.vistaUnidad;
+        this.getChildren().remove(retirada);
+        this.vistaUnidad = null;
+        return retirada;
+    }
+
+    public VistaUnidad getVistaUnidad() {
+        return this.vistaUnidad;
     }
 }
