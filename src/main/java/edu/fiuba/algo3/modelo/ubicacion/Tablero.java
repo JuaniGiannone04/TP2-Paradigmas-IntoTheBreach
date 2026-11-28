@@ -9,9 +9,15 @@ import java.util.*;
 
 public class Tablero {
     private final List<Casilla> casillas;
+    private final int cantidadInicialDeEdificios;
 
     public Tablero(List<Casilla> casillas) {
         this.casillas = casillas;
+        this.cantidadInicialDeEdificios = cantidadDeEdificios();
+    }
+
+    public int cantidadInicialDeEdificios() {
+        return this.cantidadInicialDeEdificios;
     }
 
     public List<Casilla> casillasAlcanzablesDesde(Casilla origen, Unidad unidad, int alcance) {
@@ -141,5 +147,9 @@ public class Tablero {
             }
         }
         return veks;
+    }
+
+    public int cantidadDeEdificios() {
+        return obtenerCasillasConEdificios().size();
     }
 }

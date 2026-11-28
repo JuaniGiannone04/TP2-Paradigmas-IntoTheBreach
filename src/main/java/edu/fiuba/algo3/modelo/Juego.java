@@ -44,5 +44,8 @@ public class Juego {
         estado = estado.evaluar(turno.ultimoTurnoCompletado(), redElectrica.getEnergia(), tablero.cantidadDeMechs());
     }
 
+    public RedElectrica getRedElectrica() {
+        return this.redElectrica;
+    }
 
 }

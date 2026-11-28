@@ -7,8 +7,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-
 import java.util.Map;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class VistaCasilla extends StackPane {
     private static  int TAMANIO = 70;
@@ -26,6 +27,10 @@ public class VistaCasilla extends StackPane {
     private final Rectangle fondo;
     private final Label etiquetaTerreno;
     private final Label etiquetaUnidad;
+    private static final Image IMAGEN_EDIFICIO = new Image(VistaCasilla.class.getResourceAsStream("/imagenes/Edificio.png")
+    );
+
+    private final ImageView imagenEdificio;
 
     public VistaCasilla(Casilla casilla, int fila, int columna) {
         this.casilla = casilla;
@@ -42,12 +47,18 @@ public class VistaCasilla extends StackPane {
         this.etiquetaUnidad = new Label();
         this.etiquetaUnidad.setStyle("-fx-font-weight: bold; -fx-font-size: 12px;");
 
-        this.getChildren().addAll(this.fondo, this.etiquetaTerreno, this.etiquetaUnidad);
+        this.imagenEdificio = new ImageView(IMAGEN_EDIFICIO);
+        this.imagenEdificio.setFitWidth(50);
+        this.imagenEdificio.setFitHeight(50);
+        this.imagenEdificio.setPreserveRatio(true);
+        this.getChildren().addAll(this.fondo, this.imagenEdificio, this.etiquetaTerreno, this.etiquetaUnidad);
+        this.imagenEdificio.setMouseTransparent(true);
         this.actualizar();
     }
 
     public void actualizar() {
         Terreno terreno = this.casilla.getTerreno();
+        this.imagenEdificio.setVisible(terreno instanceof Edificio);
         this.fondo.setFill(COLORES_TERRENO.getOrDefault(terreno.getClass(), Color.BEIGE));
         this.etiquetaTerreno.setText(terreno.getClass().getSimpleName());
 
