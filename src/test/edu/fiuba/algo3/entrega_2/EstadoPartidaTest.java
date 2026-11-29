@@ -7,6 +7,7 @@ import edu.fiuba.algo3.modelo.partida.EnCurso;
 import edu.fiuba.algo3.modelo.partida.EstadoPartida;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
+import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
@@ -42,7 +43,7 @@ public class EstadoPartidaTest {
         Arma arma = mock(Arma.class);
         casilla.colocarUnidad(new Mech(arma, 3));
 
-        Juego juego = new Juego(new Tablero(List.of(casilla)), new RedElectrica(5));
+        Juego juego = new Juego(new Tablero(List.of(casilla)), new RedElectrica(5), new Turno(), new EnCurso());
 
         for (int i = 0; i < 5; i++) {
             juego.avanzarTurno();
@@ -57,7 +58,7 @@ public class EstadoPartidaTest {
         RedElectrica redElectrica = new RedElectrica(1);
         Casilla casillaEdificio = new Casilla(new Edificio(redElectrica));
 
-        Juego juego = new Juego(new Tablero(List.of(casilla, casillaEdificio)), redElectrica);
+        Juego juego = new Juego(new Tablero(List.of(casilla, casillaEdificio)), redElectrica, new Turno(), new EnCurso());
 
         casillaEdificio.recibirDanio(1);
         juego.avanzarTurno();
@@ -74,7 +75,7 @@ public class EstadoPartidaTest {
         casillaConMech.colocarUnidad(mech);
 
         Tablero tablero = new Tablero(List.of(casillaConMech));
-        Juego juego = new Juego(tablero, new RedElectrica(5));
+        Juego juego = new Juego(tablero, new RedElectrica(5), new Turno(), new EnCurso());
 
         juego.avanzarTurno();
         casillaConMech.recibirDanio(mech.getVidaActual());

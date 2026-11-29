@@ -3,6 +3,7 @@ package edu.fiuba.algo3.modelo.turno;
 
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public class Turno {
@@ -12,15 +13,21 @@ public class Turno {
     private int ultimoTurnoCompletado = 0;
     private Optional<Tablero> tablero;
 
-// se le puede inyectar una fase al turno
-    public Turno() {
-        this.faseActual = new FaseVek();
-        this.tablero = Optional.empty();
+    public Turno(){
+        this(Optional.empty(), new FaseVek());
     }
 
     public Turno(Tablero tablero) {
-       this.tablero = Optional.of(tablero);
-       this.faseActual = new FaseVek();
+        this(tablero, new FaseVek());
+    }
+
+    public Turno(Tablero tablero,Fase faseInicial){
+        this(Optional.of(tablero), faseInicial);
+    }
+
+    private Turno(Optional<Tablero> tablero, Fase faseInicial){
+        this.tablero = tablero;
+        this.faseActual = faseInicial;
     }
 
     public Fase avanzarFase() {
@@ -48,7 +55,6 @@ public class Turno {
         numero++;
     }
 
-
     public Fase faseActual() {
         return faseActual;
     }
@@ -56,8 +62,5 @@ public class Turno {
     public Optional<Tablero> tablero() {
         return tablero;
     }
-
-
-
 
 }

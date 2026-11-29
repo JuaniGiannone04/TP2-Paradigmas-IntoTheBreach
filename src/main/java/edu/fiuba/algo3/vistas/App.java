@@ -1,6 +1,8 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.ControladorTablero;
+import edu.fiuba.algo3.modelo.GeneradorDeJuego;
+import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.arma.Punio;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
@@ -16,7 +18,8 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        Juego juego = new Juego();
+        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero());
+        Juego juego = generador.crearJuego();
 
         Casilla casillaPrueba = juego.getTablero().obtenerCasillas().get(35);
         casillaPrueba.colocarUnidad(new Mech(new Punio(), 3));

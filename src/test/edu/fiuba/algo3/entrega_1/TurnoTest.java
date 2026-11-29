@@ -511,8 +511,6 @@ public class TurnoTest {
         assertSame(mech, destino.getUnidad());
         assertEquals(2, mech.getVidaActual());
         assertEquals(2, turno.obtenerNumero());
-
-
     }
 
 

@@ -21,7 +21,7 @@ public class FaseVek implements Fase {
 
     @Override
     public FaseJugador ejecutar(Turno turno) {
-        turno.tablero().ifPresent(this :: ejecutarIA);
+        turno.tablero().ifPresent(this::ejecutarIA);
         return new FaseJugador(List.copyOf(ataquesAnunciados), emergencia);
     }
 

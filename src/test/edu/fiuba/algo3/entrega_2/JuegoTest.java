@@ -3,8 +3,11 @@ package edu.fiuba.algo3.entrega_2;
 import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
+import edu.fiuba.algo3.modelo.partida.EnCurso;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
+import edu.fiuba.algo3.modelo.turno.FaseVek;
+import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
@@ -26,7 +29,8 @@ public class JuegoTest {
         Mech mech = new Mech(arma,3);
 
         casillaConMech.colocarUnidad(mech);
-        Juego juego = new Juego(new Tablero(List.of(casillaConMech)), new RedElectrica(5));
+        Tablero tablero = new Tablero(List.of(casillaConMech));
+        Juego juego = new Juego(tablero, new RedElectrica(5), new Turno(tablero, new FaseVek()), new EnCurso());
 
         for (int i = 0; i < 5; i++) {
             juego.avanzarTurno();
@@ -39,7 +43,8 @@ public class JuegoTest {
     public void test02PartidaNoAvanzaSiTieneRedDeEnergiaCero() {
         RedElectrica redElectrica = new RedElectrica(5);
         List<Casilla> casillas = new ArrayList<>();
-        Juego juego = new Juego(new Tablero(casillas), redElectrica);
+        Tablero tablero = new Tablero(casillas);
+        Juego juego = new Juego(tablero, redElectrica, new Turno(tablero, new FaseVek()), new EnCurso());
 
 
         for (int i = 0; i < 5; i++) {
@@ -69,7 +74,7 @@ public class JuegoTest {
         casillaMech2.colocarUnidad(mech2);
 
         Tablero tablero = new Tablero(List.of(casillaMech1, casillaMech2, casillaEdificio));
-        Juego juego = new Juego(tablero, redElectrica);
+        Juego juego = new Juego(tablero, redElectrica,  new Turno(tablero, new FaseVek()), new EnCurso());
 
         juego.avanzarTurno();
         assertEquals(2, tablero.cantidadDeMechs());
