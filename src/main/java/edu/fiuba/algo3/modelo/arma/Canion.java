@@ -15,11 +15,7 @@ public class Canion implements Arma {
 
     @Override
     public boolean esObjetivoValido(Casilla origen, Casilla destino) {
-        for(Direccion direccion : Direccion.values()){
-            if(origen.vecinaAl(direccion).primerBloqueoEn(direccion).orElse(null) == destino){
-                return true;
-            }
-        }
-        return false;
+
+        return origen.tieneLineaDeTiroHacia(destino);
     }
 }

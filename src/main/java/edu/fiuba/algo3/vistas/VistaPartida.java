@@ -28,8 +28,8 @@ public class VistaPartida {
         colocarMech(casillasModelo, vistaTablero, TipoDeMech.CANION, 7, 4);
 
         colocarVek(casillasModelo, vistaTablero, TipoDeVek.SALTADOR, 2, 3);
-        colocarVek(casillasModelo, vistaTablero, TipoDeVek.LUCIERNAGA, 3, 4);
-        colocarVek(casillasModelo, vistaTablero, TipoDeVek.AVISPON, 5, 5);
+        colocarVek(casillasModelo, vistaTablero, TipoDeVek.LUCIERNAGA, 5, 5);
+        colocarVek(casillasModelo, vistaTablero, TipoDeVek.AVISPON, 3, 4);
 
         this.faseJugador = (FaseJugador) juego.avanzarFase();
     }

@@ -24,23 +24,15 @@ public class Luciernaga extends Vek {
     }
     @Override
     public boolean puedeAtacarDesde(Casilla origen, Casilla destino) {
-        if (origen == destino || !origen.estaEnLineaRectaCon(destino)) {
-            return false;
-        }
-
-        // revisar la almda funciont
-        Direccion direccion = origen.direccionHacia(destino);
-        return origen.vecinaAl(direccion)
-                .primerBloqueoEn(direccion)
-                .map(bloqueo -> bloqueo == destino)
-                .orElse(false);
+        return origen.tieneLineaDeTiroHacia(destino);
     }
+
     @Override
     public Celda celdaAtacada(Direccion direccion) {
         if (this.getCasillaActual() == null || direccion == null) {
             return null;
         }
-        return this.getCasillaActual().vecinaAl(direccion).primerBloqueoEn(direccion).orElse(null);
+        return this.getCasillaActual().primerImpactoHacia(direccion);
     }
     @Override
     public void atacar(Celda origen, Celda destino) {
