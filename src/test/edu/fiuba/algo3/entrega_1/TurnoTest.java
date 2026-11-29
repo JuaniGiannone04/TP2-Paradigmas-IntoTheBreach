@@ -658,4 +658,26 @@ public class TurnoTest {
         assertEquals(5, red.getEnergia());
     }
 
+    @Test
+    public void vekEmergenteEliminadoSeContabilizaEnTablero() {
+        Casilla casilla = new Casilla(new Suelo());
+        Tablero tablero = new Tablero(List.of(casilla));
+
+        Turno turno = new Turno(tablero);
+
+        FaseVek faseVek = (FaseVek) turno.faseActual();
+
+        faseVek.programarEmergencia(casilla, new Saltador());
+
+        turno.avanzarTurno();
+
+        assertEquals(1, tablero.obtenerVeks().size());
+        assertEquals(0, tablero.cantidadDeVeksEliminados());
+
+        casilla.recibirDanio(2);
+
+        assertEquals(0, tablero.obtenerVeks().size());
+        assertEquals(1, tablero.cantidadDeVeksEliminados());
+    }
+
 }

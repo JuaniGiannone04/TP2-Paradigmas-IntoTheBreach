@@ -42,11 +42,13 @@ public class Emergencia {
         return Optional.ofNullable(aparicionActual).map(AparicionVek::casillaMarcada);
     }
 
-    public void resolver(){
-        if (aparicionActual != null) {
-            aparicionActual.resolver();
-            aparicionActual = null;
+    public Optional<Vek> resolver(){
+        if(aparicionActual == null) {
+            return Optional.empty();
         }
+        Optional<Vek> aparecido = aparicionActual.resolver();
+        aparicionActual = null;
+        return aparecido;
     }
 
 }

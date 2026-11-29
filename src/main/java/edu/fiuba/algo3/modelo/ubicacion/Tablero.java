@@ -10,10 +10,12 @@ import java.util.*;
 public class Tablero {
     private final List<Casilla> casillas;
     private final int cantidadInicialDeEdificios;
+    private final List<Vek> veksRegistrados;
 
     public Tablero(List<Casilla> casillas) {
         this.casillas = casillas;
         this.cantidadInicialDeEdificios = cantidadDeEdificios();
+        this.veksRegistrados = new ArrayList<>(this.obtenerVeks());
     }
 
     public int cantidadInicialDeEdificios() {
@@ -143,6 +145,22 @@ public class Tablero {
         }
 
         return Integer.MAX_VALUE;
+    }
+
+    public void registrarVek(Vek vek) {
+        if(!this.veksRegistrados.contains(vek)) {
+            this.veksRegistrados.add(vek);
+        }
+    }
+
+    public int cantidadDeVeksEliminados() {
+        int cantidad = 0;
+        for (Vek vek : this.veksRegistrados) {
+            if(vek.getVidaActual() == 0){
+                cantidad++;
+            }
+        }
+        return cantidad;
     }
 
     public List<Vek> obtenerVeks() {

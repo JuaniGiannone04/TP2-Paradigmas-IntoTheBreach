@@ -3,6 +3,8 @@ package edu.fiuba.algo3.modelo.turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
+import java.util.Optional;
+
 public class AparicionVek {
 
     private final Vek vek;
@@ -17,12 +19,13 @@ public class AparicionVek {
         return casilla;
     }
 
-    public void resolver(){
+    public Optional<Vek> resolver(){
         if(casilla.estaOcupada()){
             casilla.recibirDanio(1);
-        } else {
-            casilla.colocarUnidad(vek);
+            return Optional.empty();
         }
+        casilla.colocarUnidad(vek);
+        return Optional.of(vek);
     }
 }
 
