@@ -22,9 +22,6 @@ public class App extends Application {
         GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero(), new GeneradorDeFases());
         Juego juego = generador.crearJuego();
 
-        Casilla casillaPrueba = juego.getTablero().obtenerCasillas().get(35);
-        casillaPrueba.colocarUnidad(new Mech(new Punio(), 3));
-
         GeneradorVistaTablero generadorVista = new GeneradorVistaTablero();
         ControladorTablero controladorTablero = generadorVista.generar(juego.getTablero());
 

@@ -1,9 +1,14 @@
 package edu.fiuba.algo3.modelo;
 
+import edu.fiuba.algo3.modelo.arma.*;
 import edu.fiuba.algo3.modelo.terreno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Avispon;
+import edu.fiuba.algo3.modelo.unidad.Luciernaga;
+import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.modelo.unidad.Saltador;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +37,8 @@ public class GeneradorDeTablero {
 
         grillaTemporal[3][5].cambiarTerreno(new Acido());
         grillaTemporal[4][5].cambiarTerreno(new Acido());
+
+        colocarUnidadesIniciales(grillaTemporal);
 
         return new Tablero(this.convertirALista(grillaTemporal));
     }
@@ -77,5 +84,17 @@ public class GeneradorDeTablero {
             }
         }
         return lista;
+    }
+
+    public void colocarUnidadesIniciales(Casilla[][] grilla) {
+        grilla[6][1].colocarUnidad(new Mech(new Punio(), 3));
+        grilla[6][3].colocarUnidad(new Mech(new Canion(), 3));
+        grilla[6][5].colocarUnidad(new Mech(new Artilleria() , 2));
+
+        grilla[1][2].colocarUnidad(new Saltador());
+        grilla[1][4].colocarUnidad(new Avispon());
+        grilla[2][6].colocarUnidad(new Luciernaga());
+
+
     }
 }
