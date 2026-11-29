@@ -4,10 +4,7 @@ import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Celda;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class FaseJugador implements Fase {
 
@@ -21,7 +18,9 @@ public class FaseJugador implements Fase {
         this.ataquesAnunciados = ataquesAnunciados;
         this.emergencia = new FaseEmergencia();
     }
-
+    public List<AtaqueAnunciado> getAtaquesAnunciados() {
+        return Collections.unmodifiableList(this.ataquesAnunciados);
+    }
     public FaseJugador(List<AtaqueAnunciado> ataquesAnunciados,FaseEmergencia emergencia) {
         this.ataquesAnunciados = ataquesAnunciados;
         this.emergencia = emergencia;

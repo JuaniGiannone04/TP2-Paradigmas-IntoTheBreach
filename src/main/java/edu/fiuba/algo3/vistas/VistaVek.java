@@ -2,6 +2,7 @@ package edu.fiuba.algo3.vistas;
 
 
 import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
 import javafx.util.Duration;
@@ -18,8 +19,9 @@ public class VistaVek extends VistaUnidad {
         return this.vek;
     }
 
-    public VistaVek(TipoDeVek tipo) {
+    public VistaVek(TipoDeVek tipo, Vek vek) {
         super(tipo.ruta(), tipo.ancho());
+        this.vek = vek;
         if (tipo.seAnimaEnReposo()) {
             animarEnReposo();
         }

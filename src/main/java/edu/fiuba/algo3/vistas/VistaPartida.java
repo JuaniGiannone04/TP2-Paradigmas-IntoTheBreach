@@ -4,9 +4,10 @@ import edu.fiuba.algo3.modelo.arma.Artilleria;
 import edu.fiuba.algo3.modelo.arma.Canion;
 import edu.fiuba.algo3.modelo.arma.Punio;
 import edu.fiuba.algo3.modelo.turno.FaseJugador;
+import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
-import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.modelo.unidad.*;
 
 import java.util.List;
 
@@ -25,11 +26,12 @@ public class VistaPartida {
         colocarMech(casillasModelo, vistaTablero, TipoDeMech.ARTILLERIA, mechArtilleria, 4, 4);
         colocarMech(casillasModelo, vistaTablero, TipoDeMech.CANION, mechCanion, 7, 4);
 
-        this.faseJugador = new FaseJugador(List.of());
+        colocarVek(casillasModelo, vistaTablero, TipoDeVek.SALTADOR, new Saltador(), 2, 3);
+        colocarVek(casillasModelo, vistaTablero, TipoDeVek.LUCIERNAGA, new Luciernaga(), 3, 4);
+        colocarVek(casillasModelo, vistaTablero, TipoDeVek.AVISPON, new Avispon(), 5, 5);
 
-        vistaTablero.colocar(new VistaVek(TipoDeVek.SALTADOR), 2, 3);
-        vistaTablero.colocar(new VistaVek(TipoDeVek.LUCIERNAGA), 3, 4);
-        vistaTablero.colocar(new VistaVek(TipoDeVek.AVISPON), 5, 5);
+        Turno turno = new Turno(tablero);
+        this.faseJugador = (FaseJugador) turno.avanzarFase();
     }
 
     public FaseJugador getFaseJugador() {
@@ -41,5 +43,12 @@ public class VistaPartida {
         new VistaMech(tipo, mech).ubicarEn(vistaTablero, columna, fila);
         Casilla casillaModelo = casillasModelo.get(fila * 8 + columna);
         casillaModelo.colocarUnidad(mech);
+    }
+
+    private void colocarVek(List<Casilla> casillasModelo, VistaTablero vistaTablero,
+                            TipoDeVek tipo, Vek vek, int columna, int fila) {
+        vistaTablero.colocar(new VistaVek(tipo, vek), columna, fila);
+        Casilla casillaModelo = casillasModelo.get(fila * 8 + columna);
+        casillaModelo.colocarUnidad(vek);
     }
 }

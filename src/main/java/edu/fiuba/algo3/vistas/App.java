@@ -19,6 +19,9 @@ public class App extends Application {
         ControladorTablero controladorTablero = new GeneradorVistaTablero().generar(juego.getTablero());
         VistaTablero vistaTablero = controladorTablero.getVista();
         VistaPartida vistaPartida = new VistaPartida(juego.getTablero(), vistaTablero);
+        controladorTablero.mostrarAtaquesAnunciados(
+                vistaPartida.getFaseJugador().getAtaquesAnunciados()
+        );
 
         Button botonDeshacer = new Button("↩ Deshacer");
         botonDeshacer.setStyle("-fx-background-color: #1e3a8a;" + "-fx-text-fill: #7dd3fc;" +
