@@ -32,4 +32,10 @@ public class AtaqueAnunciado {
         atacante.atacar(origenActual, destino);
         return true;
     }
+    public Celda getCeldaObjetivo() {
+        if (this.atacante.getVidaActual() == 0) {
+            return null;
+        }
+        return this.atacante.celdaAtacada(this.direccion);
+    }
 }

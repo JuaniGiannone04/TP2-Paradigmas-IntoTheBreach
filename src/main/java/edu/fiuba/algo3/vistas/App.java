@@ -1,31 +1,49 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.controllers.ControladorDeMovimiento;
 import edu.fiuba.algo3.controllers.ControladorTablero;
-import edu.fiuba.algo3.modelo.GeneradorDeJuego;
-import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
-import edu.fiuba.algo3.modelo.arma.Punio;
-import edu.fiuba.algo3.modelo.turno.GeneradorDeFases;
-import edu.fiuba.algo3.modelo.ubicacion.Casilla;
-import edu.fiuba.algo3.modelo.unidad.Mech;
 import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
 
 public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero(), new GeneradorDeFases());
-        Juego juego = generador.crearJuego();
+        Juego juego = new Juego();
+        ControladorTablero controladorTablero = new GeneradorVistaTablero().generar(juego.getTablero());
+        VistaTablero vistaTablero = controladorTablero.getVista();
+        VistaRedElectrica vistaRed = new VistaRedElectrica(juego.getRedElectrica());
+        VistaContadorEdificios vistaEdificios = new VistaContadorEdificios(juego.getTablero());
+        VistaPartida vistaPartida = new VistaPartida(juego.getTablero(), vistaTablero);
+        controladorTablero.mostrarAtaquesAnunciados(
+                vistaPartida.getFaseJugador().getAtaquesAnunciados()
+        );
 
-        GeneradorVistaTablero generadorVista = new GeneradorVistaTablero();
-        ControladorTablero controladorTablero = generadorVista.generar(juego.getTablero());
+        Button botonDeshacer = new Button("↩ Deshacer");
+        botonDeshacer.setStyle("-fx-background-color: #1e3a8a;" + "-fx-text-fill: #7dd3fc;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 6;");
 
-        Scene scene = new Scene(new StackPane(controladorTablero.getVista()), 800, 650);
+        VistaMensaje mensaje = new VistaMensaje();
+        new ControladorDeMovimiento(
+                vistaTablero,
+                juego.getTablero(),
+                vistaPartida.getFaseJugador(),
+                botonDeshacer,
+                mensaje
+        );
+        VBox raiz = new VBox(10, vistaRed, vistaEdificios, vistaTablero, mensaje, botonDeshacer);
+        raiz.setPadding(new Insets(15, 20, 15, 20));
+        raiz.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(raiz, 800, 800);
         stage.setTitle("Into the Breach - Tablero");
         stage.setScene(scene);
         stage.show();
@@ -34,4 +52,5 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
+
 }

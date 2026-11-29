@@ -79,7 +79,12 @@ public abstract class Vek implements Unidad {
         }
         throw new IllegalStateException("El Vek no tiene un objetivo adyacente");
     }
-
+    public Celda celdaAtacada(Direccion direccion) {
+        if (this.casillaActual == null || direccion == null) {
+            return null;
+        }
+        return this.casillaActual.vecinaAl(direccion);
+    }
     public void moverse(Casilla origen, Casilla destino) {
         origen.moverUnidadHacia(destino);
     }

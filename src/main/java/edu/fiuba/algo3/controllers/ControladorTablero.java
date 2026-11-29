@@ -1,6 +1,8 @@
 package edu.fiuba.algo3.controllers;
 
+import edu.fiuba.algo3.modelo.turno.AtaqueAnunciado;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.ubicacion.Celda;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.vistas.VistaTablero;
 
@@ -59,5 +61,14 @@ public class ControladorTablero {
 
     public VistaTablero getVista() {
         return this.vistaTablero;
+    }
+    public void mostrarAtaquesAnunciados(List<AtaqueAnunciado> ataques) {
+        for (AtaqueAnunciado ataque : ataques) {
+            Celda objetivo = ataque.getCeldaObjetivo();
+            ControladorCasilla controlador = this.controladoresPorCasilla.get(objetivo);
+            if (controlador != null) {
+                controlador.resaltarAtaque();
+            }
+        }
     }
 }

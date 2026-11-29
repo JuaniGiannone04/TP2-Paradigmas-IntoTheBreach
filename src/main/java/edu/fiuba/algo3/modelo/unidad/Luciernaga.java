@@ -35,7 +35,13 @@ public class Luciernaga extends Vek {
                 .map(bloqueo -> bloqueo == destino)
                 .orElse(false);
     }
-
+    @Override
+    public Celda celdaAtacada(Direccion direccion) {
+        if (this.getCasillaActual() == null || direccion == null) {
+            return null;
+        }
+        return this.getCasillaActual().vecinaAl(direccion).primerBloqueoEn(direccion).orElse(null);
+    }
     @Override
     public void atacar(Celda origen, Celda destino) {
         Direccion direccion = origen.direccionHacia(destino);
