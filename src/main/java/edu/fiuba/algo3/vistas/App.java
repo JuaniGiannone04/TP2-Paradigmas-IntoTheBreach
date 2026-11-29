@@ -4,6 +4,7 @@ import edu.fiuba.algo3.controllers.ControladorDeMovimiento;
 import edu.fiuba.algo3.controllers.ControladorTablero;
 import edu.fiuba.algo3.modelo.Juego;
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -18,6 +19,8 @@ public class App extends Application {
         Juego juego = new Juego();
         ControladorTablero controladorTablero = new GeneradorVistaTablero().generar(juego.getTablero());
         VistaTablero vistaTablero = controladorTablero.getVista();
+        VistaRedElectrica vistaRed = new VistaRedElectrica(juego.getRedElectrica());
+        VistaContadorEdificios vistaEdificios = new VistaContadorEdificios(juego.getTablero());
         VistaPartida vistaPartida = new VistaPartida(juego.getTablero(), vistaTablero);
         controladorTablero.mostrarAtaquesAnunciados(
                 vistaPartida.getFaseJugador().getAtaquesAnunciados()
@@ -36,10 +39,11 @@ public class App extends Application {
                 botonDeshacer,
                 mensaje
         );
-        VBox raiz = new VBox(10, vistaTablero, mensaje, botonDeshacer);
+        VBox raiz = new VBox(10, vistaRed, vistaEdificios, vistaTablero, mensaje, botonDeshacer);
+        raiz.setPadding(new Insets(15, 20, 15, 20));
         raiz.setAlignment(Pos.CENTER);
 
-        Scene scene = new Scene(raiz, 800, 650);
+        Scene scene = new Scene(raiz, 800, 800);
         stage.setTitle("Into the Breach - Tablero");
         stage.setScene(scene);
         stage.show();
