@@ -4,32 +4,37 @@ import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Celda;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class FaseJugador implements Fase {
 
-    private final List<AtaqueAnunciado> ataquesAnunciados;
+    private final AtaquesAnunciados ataquesAnunciados;
+    private final Emergencia emergencia;
     private final Map<Mech, MovimientoEjecutado> movimientos = new HashMap<>();
     private final List<Mech> mechsQueAtacaron = new ArrayList<>();
     private boolean deshacerDisponible = true;
-    private final FaseEmergencia emergencia;
 
-    public FaseJugador(List<AtaqueAnunciado> ataquesAnunciados) {
-        this.ataquesAnunciados = ataquesAnunciados;
-        this.emergencia = new FaseEmergencia();
-    }
 
-    public FaseJugador(List<AtaqueAnunciado> ataquesAnunciados,FaseEmergencia emergencia) {
+    public FaseJugador(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia) {
         this.ataquesAnunciados = ataquesAnunciados;
         this.emergencia = emergencia;
     }
 
     @Override
-    public FaseResolucion ejecutar(Turno turno) {
-        return new FaseResolucion(this.ataquesAnunciados, emergencia);
+    public void ejecutar(Turno turno) {}
+
+    public void reiniciar(){
+        movimientos.clear();
+        mechsQueAtacaron.clear();
+        deshacerDisponible = true;
+    }
+
+    public List<AtaqueAnunciado> obtenerAtaquesAnunciados() {
+        return ataquesAnunciados.obtenerAtaques();
+    }
+
+    public Optional<Casilla> obtenerCasillaMarcada() {
+        return emergencia.casillaMarcada();
     }
 
     public void moverMech(Mech mech, Casilla origen, Casilla destino) {

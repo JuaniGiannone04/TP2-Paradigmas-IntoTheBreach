@@ -239,7 +239,7 @@ public class TurnoTest {
         otroOrigen.colocarUnidad(segundo);
 
         Turno turno = new Turno();
-        FaseJugador faseJugador = new FaseVek().ejecutar(turno);
+        FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
 
         faseJugador.moverMech(primero, origen, destino);
         faseJugador.atacarConMech(primero, destino, objetivo);
@@ -267,15 +267,15 @@ public class TurnoTest {
         int vidaInicialMech = mech.getVidaActual();
 
         Turno turno = new Turno();
-        FaseVek faseVek = new FaseVek();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
         faseVek.registrarAtaque(new AtaqueAnunciado(vek, Direccion.ESTE));
 
-        FaseJugador faseJugador = faseVek.ejecutar(turno);
-        FaseResolucion faseResolucion = faseJugador.ejecutar(turno);
+        turno.avanzarFase();
+        turno.avanzarFase();
 
         assertEquals(vidaInicialMech, mech.getVidaActual());
 
-        faseResolucion.ejecutar(turno);
+        turno.avanzarFase();
 
         assertEquals(vidaInicialMech - 2, mech.getVidaActual());
     }
@@ -327,13 +327,13 @@ public class TurnoTest {
         when(segundo.getVidaActual()).thenReturn(1);
 
         Turno turno = new Turno();
-        FaseVek faseVek = new FaseVek();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
         faseVek.registrarAtaque(new AtaqueAnunciado(primero, Direccion.ESTE));
         faseVek.registrarAtaque(new AtaqueAnunciado(segundo, Direccion.OESTE));
 
-        FaseJugador faseJugador = faseVek.ejecutar(turno);
-        FaseResolucion faseResolucion = faseJugador.ejecutar(turno);
-        faseResolucion.ejecutar(turno);
+        turno.avanzarFase();
+        turno.avanzarFase();
+        turno.avanzarFase();
 
         InOrder orden = inOrder(primero, segundo);
         orden.verify(primero).atacar(eq(casillaA), any(Celda.class));
@@ -354,12 +354,12 @@ public class TurnoTest {
         int vidaInicialMech = mech.getVidaActual();
 
         Turno turno = new Turno();
-        FaseVek faseVek = new FaseVek();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
         faseVek.registrarAtaque(new AtaqueAnunciado(vek, Direccion.ESTE));
 
-        FaseJugador faseJugador = faseVek.ejecutar(turno);
-        FaseResolucion faseResolucion = faseJugador.ejecutar(turno);
-        faseResolucion.ejecutar(turno);
+        turno.avanzarFase();
+        turno.avanzarFase();
+        turno.avanzarFase();
 
         assertEquals(vidaInicialMech - 2, mech.getVidaActual());
     }
@@ -369,6 +369,7 @@ public class TurnoTest {
         Casilla origen = new Casilla(new Suelo());
         Casilla intermedia = new Casilla(new Suelo());
         Casilla edificio = new Casilla(new Edificio(new RedElectrica(5)));
+
         origen.conectarVecina(Direccion.ESTE, intermedia);
         intermedia.conectarVecina(Direccion.OESTE, origen);
         intermedia.conectarVecina(Direccion.ESTE, edificio);
@@ -376,7 +377,9 @@ public class TurnoTest {
 
         Vek vek = new Saltador();
         origen.colocarUnidad(vek);
-        FaseVek faseVek = new FaseVek();
+
+        Turno turno = new Turno();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
 
         faseVek.moverVek(origen);
 

@@ -192,7 +192,9 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        new FaseVek().moverHaciaEdificio(vekCasilla);
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+
+        faseVek.moverHaciaEdificio(vekCasilla);
 
         assertSame(vek, intermedia.getUnidad());
     }
@@ -210,7 +212,8 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        new FaseVek().moverHaciaEdificio(vekCasilla);
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+        faseVek.moverHaciaEdificio(vekCasilla);
 
         assertSame(vek, intermedia.getUnidad());
     }
@@ -260,12 +263,12 @@ public class VekTest {
         mechCasilla.colocarUnidad(mech);
 
         Turno turno = new Turno();
-        FaseVek faseVek = new FaseVek();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
         faseVek.registrarAtaque(new AtaqueAnunciado(vek, Direccion.NORTE));
 
-        FaseJugador faseJugador = faseVek.ejecutar(turno);
-        FaseResolucion faseResolucion = faseJugador.ejecutar(turno);
-        faseResolucion.ejecutar(turno);
+        turno.avanzarFase();
+        turno.avanzarFase();
+        turno.avanzarFase();
 
         assertEquals(1, mech.getVidaActual());
     }
@@ -283,12 +286,12 @@ public class VekTest {
         mechCasilla.colocarUnidad(mech);
 
         Turno turno = new Turno();
-        FaseVek faseVek = new FaseVek();
+        FaseVek faseVek = (FaseVek) turno.faseActual();
         faseVek.registrarAtaque(new AtaqueAnunciado(vek, Direccion.NORTE));
 
-        FaseJugador faseJugador = faseVek.ejecutar(turno);
-        FaseResolucion faseResolucion = faseJugador.ejecutar(turno);
-        faseResolucion.ejecutar(turno);
+        turno.avanzarFase();
+        turno.avanzarFase();
+        turno.avanzarFase();
 
         assertEquals(2, mech.getVidaActual());
         assertTrue(mech.estaContaminado());
@@ -304,8 +307,9 @@ public class VekTest {
         intermedia.conectarVecina(Direccion.ESTE, edificio);
         edificio.conectarVecina(Direccion.OESTE, intermedia);
 
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
         assertThrows(IllegalArgumentException.class,
-                () -> new FaseVek().moverHaciaEdificio(origen));
+                () -> faseVek.moverHaciaEdificio(origen));
     }
 
     @Test
@@ -322,8 +326,10 @@ public class VekTest {
         origen.colocarUnidad(vek);
         intermedia.colocarUnidad(new Mech(mock(Arma.class), 3));
 
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+
         assertThrows(IllegalStateException.class,
-                () -> new FaseVek().moverHaciaEdificio(origen));
+                () -> faseVek.moverHaciaEdificio(origen));
         assertSame(vek, origen.getUnidad());
     }
 

@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.GeneradorDeJuego;
 import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.arma.Punio;
+import edu.fiuba.algo3.modelo.turno.GeneradorDeFases;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import javafx.application.Application;
@@ -18,7 +19,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero());
+        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero(), new GeneradorDeFases());
         Juego juego = generador.crearJuego();
 
         Casilla casillaPrueba = juego.getTablero().obtenerCasillas().get(35);

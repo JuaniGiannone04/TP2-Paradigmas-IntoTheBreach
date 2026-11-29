@@ -11,18 +11,27 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.IA.DecisionVek;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class FaseVek implements Fase {
 
-    private final List<AtaqueAnunciado> ataquesAnunciados = new ArrayList<>();
-    private final FaseEmergencia emergencia = new FaseEmergencia();
+    private final AtaquesAnunciados ataquesAnunciados;
+    private final Emergencia emergencia;
 
-    @Override
-    public FaseJugador ejecutar(Turno turno) {
-        turno.tablero().ifPresent(this::ejecutarIA);
-        return new FaseJugador(List.copyOf(ataquesAnunciados), emergencia);
+
+    public FaseVek(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia){
+        this.ataquesAnunciados = ataquesAnunciados;
+        this.emergencia = emergencia;
+    }
+
+    public void ejecutar(Turno turno){
+        turno.tablero().ifPresent(this :: ejecutarIA);
+    }
+
+    public void registrarAtaque(AtaqueAnunciado ataque){
+        ataquesAnunciados.registrar(ataque);
+    }
+
+    public void programarEmergencia(Casilla casilla, Vek vek){
+        emergencia.programar(casilla, vek);
     }
 
     private void ejecutarIA(Tablero tablero) {
@@ -48,10 +57,6 @@ public class FaseVek implements Fase {
         }
     }
 
-    public void programarEmergencia(Casilla casilla, Vek vek){
-        emergencia.programar(casilla, vek);
-    }
-
 
     public void moverVek(Casilla origen) {
         Casilla destino = destinoHaciaEdificio(origen);
@@ -64,11 +69,6 @@ public class FaseVek implements Fase {
             }
             origen.moverUnidadHacia(destino);
         }
-    }
-
-
-    public void registrarAtaque(AtaqueAnunciado ataque) {
-        ataquesAnunciados.add(ataque);
     }
 
 

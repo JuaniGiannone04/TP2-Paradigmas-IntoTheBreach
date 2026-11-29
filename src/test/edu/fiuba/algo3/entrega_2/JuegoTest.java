@@ -30,7 +30,8 @@ public class JuegoTest {
 
         casillaConMech.colocarUnidad(mech);
         Tablero tablero = new Tablero(List.of(casillaConMech));
-        Juego juego = new Juego(tablero, new RedElectrica(5), new Turno(tablero, new FaseVek()), new EnCurso());
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
 
         for (int i = 0; i < 5; i++) {
             juego.avanzarTurno();
@@ -44,7 +45,8 @@ public class JuegoTest {
         RedElectrica redElectrica = new RedElectrica(5);
         List<Casilla> casillas = new ArrayList<>();
         Tablero tablero = new Tablero(casillas);
-        Juego juego = new Juego(tablero, redElectrica, new Turno(tablero, new FaseVek()), new EnCurso());
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, redElectrica, turno, new EnCurso());
 
 
         for (int i = 0; i < 5; i++) {
@@ -74,7 +76,8 @@ public class JuegoTest {
         casillaMech2.colocarUnidad(mech2);
 
         Tablero tablero = new Tablero(List.of(casillaMech1, casillaMech2, casillaEdificio));
-        Juego juego = new Juego(tablero, redElectrica,  new Turno(tablero, new FaseVek()), new EnCurso());
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, redElectrica, turno, new EnCurso());
 
         juego.avanzarTurno();
         assertEquals(2, tablero.cantidadDeMechs());
