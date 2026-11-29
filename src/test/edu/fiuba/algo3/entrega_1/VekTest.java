@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.entrega_1;
 
+import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.arma.Canion;
@@ -192,7 +193,7 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
 
         faseVek.moverHaciaEdificio(vekCasilla);
 
@@ -212,7 +213,7 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
         faseVek.moverHaciaEdificio(vekCasilla);
 
         assertSame(vek, intermedia.getUnidad());
@@ -307,7 +308,7 @@ public class VekTest {
         intermedia.conectarVecina(Direccion.ESTE, edificio);
         edificio.conectarVecina(Direccion.OESTE, intermedia);
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
         assertThrows(IllegalArgumentException.class,
                 () -> faseVek.moverHaciaEdificio(origen));
     }
@@ -326,7 +327,7 @@ public class VekTest {
         origen.colocarUnidad(vek);
         intermedia.colocarUnidad(new Mech(mock(Arma.class), 3));
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia());
+        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
 
         assertThrows(IllegalStateException.class,
                 () -> faseVek.moverHaciaEdificio(origen));

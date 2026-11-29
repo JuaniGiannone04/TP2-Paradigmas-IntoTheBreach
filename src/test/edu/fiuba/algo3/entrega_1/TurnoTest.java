@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.entrega_1;
 
+import edu.fiuba.algo3.modelo.IA.DecisionVek;
+import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.arma.Punio;
@@ -514,6 +516,45 @@ public class TurnoTest {
         assertSame(mech, destino.getUnidad());
         assertEquals(2, mech.getVidaActual());
         assertEquals(2, turno.obtenerNumero());
+    }
+
+    @Test
+    public void test28FaseVekEjecutaLaDecisionDeLaIARecibida(){
+        Casilla origen = new Casilla(new Suelo());
+        Casilla destino = new Casilla(new Suelo());
+
+        RedElectrica red =  new RedElectrica(5);
+        Casilla edificio = new Casilla(new Edificio(red));
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+        destino.conectarVecina(Direccion.ESTE, edificio);
+        edificio.conectarVecina(Direccion.OESTE, destino);
+
+        Vek vek = new Saltador();
+        origen.colocarUnidad(vek);
+
+        Tablero tablero =  new Tablero(List.of(origen, destino, edificio));
+
+        IAVek ia = mock(IAVek.class);
+
+        when(ia.decidir(tablero, vek)).thenReturn(new DecisionVek(destino, Direccion.ESTE));
+
+        GeneradorDeFases generador = new  GeneradorDeFases(ia);
+
+        Turno turno = new Turno(tablero, generador.generarFases());
+
+        FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
+
+        assertSame(vek, destino.getUnidad());
+        assertFalse(origen.estaOcupada());
+        assertEquals(1, faseJugador.obtenerAtaquesAnunciados().size());
+        assertEquals(5, red.getEnergia());
+
+        turno.avanzarFase();
+        turno.avanzarFase();
+
+        assertEquals(4, red.getEnergia());
     }
 
 

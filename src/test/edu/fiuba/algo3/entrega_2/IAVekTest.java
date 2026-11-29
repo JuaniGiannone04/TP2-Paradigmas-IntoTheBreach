@@ -4,6 +4,7 @@ package edu.fiuba.algo3.entrega_2;
 import edu.fiuba.algo3.modelo.IA.DecisionVek;
 import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.IA.PrioridadAcercamiento;
+import edu.fiuba.algo3.modelo.IA.PrioridadVek;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Punio;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
@@ -22,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class IAVekTest {
 
@@ -45,9 +48,9 @@ public class IAVekTest {
         Tablero tablero = new Tablero(
                 List.of(casillaSaltador, casillaEdificio));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero,saltador);
 
         assertNotNull(decision);
         assertSame(casillaSaltador, decision.getDestino());
@@ -84,9 +87,9 @@ public class IAVekTest {
         Tablero tablero = new Tablero(
                 List.of(casillaSaltador, casillaEdificio, casillaMech));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero,saltador);
 
         assertNotNull(decision);
         assertSame(casillaSaltador, decision.getDestino());
@@ -116,9 +119,9 @@ public class IAVekTest {
         Tablero tablero = new Tablero(
                 List.of(casillaSaltador, casillaMech));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero,saltador);
 
         assertNotNull(decision);
         assertSame(casillaSaltador, decision.getDestino());
@@ -150,9 +153,9 @@ public class IAVekTest {
 
         Tablero tablero = new Tablero(List.of(casillas));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, saltador);
 
         assertNotNull(decision);
         assertSame(casillas[3], decision.getDestino());
@@ -180,9 +183,9 @@ public class IAVekTest {
         Tablero tablero = new Tablero(
                 List.of(casillaInicial, casillaVecina));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, saltador);
 
         assertNull(decision);
     }
@@ -215,9 +218,9 @@ public class IAVekTest {
 
         Tablero tablero = new Tablero(List.of(casillas));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, saltador);
 
         assertNotNull(decision);
         assertSame(casillas[2], decision.getDestino());
@@ -246,9 +249,9 @@ public class IAVekTest {
         Tablero tablero = new Tablero(
                 List.of(casillaAvispon, casillaEdificio));
 
-        IAVek ia = new IAVek(tablero, avispon);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, avispon);
 
         assertNotNull(decision);
         assertSame(casillaAvispon, decision.getDestino());
@@ -283,9 +286,9 @@ public class IAVekTest {
 
         Tablero tablero = new Tablero(List.of(casillas));
 
-        IAVek ia = new IAVek(tablero, luciernaga);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, luciernaga);
 
         assertNotNull(decision);
         assertSame(casillas[0], decision.getDestino());
@@ -370,9 +373,9 @@ public class IAVekTest {
 
         Tablero tablero = new Tablero(List.of(casillas));
 
-        IAVek ia = new IAVek(tablero, saltador);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, saltador);
 
         assertNotNull(decision);
         assertSame(casillas[2], decision.getDestino());
@@ -428,6 +431,25 @@ public class IAVekTest {
 
         assertTrue(decision == null ||
                 decision.getDestino() == casillas[0]);
+    }
+
+    @Test
+    public void test12IAUtilizaLaPrioridadRecibida(){
+        Saltador saltador = new Saltador();
+
+        Casilla origen = new Casilla(new Suelo());
+        origen.colocarUnidad(saltador);
+
+        Tablero tablero = new Tablero(List.of(origen));
+
+        PrioridadVek prioridad = mock(PrioridadVek.class);
+        DecisionVek esperada = new DecisionVek(origen, null);
+
+        when(prioridad.evaluar(saltador,tablero, List.of(origen))).thenReturn(esperada);
+
+        IAVek ia = new IAVek(prioridad);
+
+        assertSame(esperada, ia.decidir(tablero, saltador));
     }
 
 }

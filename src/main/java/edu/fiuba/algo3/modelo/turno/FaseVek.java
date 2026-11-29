@@ -15,11 +15,13 @@ public class FaseVek implements Fase {
 
     private final AtaquesAnunciados ataquesAnunciados;
     private final Emergencia emergencia;
+    private final IAVek ia;
 
 
-    public FaseVek(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia){
+    public FaseVek(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia, IAVek ia) {
         this.ataquesAnunciados = ataquesAnunciados;
         this.emergencia = emergencia;
+        this.ia = ia;
     }
 
     public void ejecutar(Turno turno){
@@ -36,7 +38,7 @@ public class FaseVek implements Fase {
 
     private void ejecutarIA(Tablero tablero) {
         for (Vek vek : tablero.obtenerVeks()) {
-            DecisionVek decision = new IAVek(tablero, vek).decidir();
+            DecisionVek decision = ia.decidir(tablero,vek);
             ejecutarDecision(vek, decision);
         }
 
