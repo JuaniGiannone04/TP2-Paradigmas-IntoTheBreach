@@ -12,6 +12,11 @@ public class FaseResolucion implements Fase {
     }
 
     @Override
+    public boolean requiereEvaluarPartida(){
+        return true;
+    }
+
+    @Override
     public void ejecutar(Turno turno) {
         ataquesAnunciados.resolver();;
     }

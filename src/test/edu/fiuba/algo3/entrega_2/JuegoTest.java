@@ -6,8 +6,7 @@ import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.partida.EnCurso;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
-import edu.fiuba.algo3.modelo.turno.FaseVek;
-import edu.fiuba.algo3.modelo.turno.Turno;
+import edu.fiuba.algo3.modelo.turno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
@@ -97,6 +96,26 @@ public class JuegoTest {
         assertEquals(0, tablero.cantidadDeMechs());
         assertThrows(IllegalStateException.class, () -> juego.avanzarTurno());
     }
+
+    @Test
+    public void test04JuegoPermiteAvanzarIndividualmenteLasFases() {
+        Casilla casilla = new Casilla(new Suelo());
+        casilla.colocarUnidad(new Mech(mock(Arma.class), 3));
+
+        Tablero tablero = new Tablero(List.of(casilla));
+        Turno turno = new Turno(tablero);
+
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
+
+        assertTrue(juego.faseActual() instanceof FaseVek);
+        assertTrue(juego.avanzarFase() instanceof FaseJugador);
+        assertTrue(juego.avanzarFase() instanceof FaseResolucion);
+        assertTrue(juego.avanzarFase() instanceof FaseEmergencia);
+        assertTrue(juego.avanzarFase() instanceof FaseVek);
+
+        assertEquals(2, juego.numeroTurno());
+    }
+
 
 
 

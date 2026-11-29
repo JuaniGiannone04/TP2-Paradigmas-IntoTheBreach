@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo;
 
 import edu.fiuba.algo3.modelo.partida.EstadoPartida;
+import edu.fiuba.algo3.modelo.turno.Fase;
 import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 
@@ -26,11 +27,45 @@ public class Juego {
     }
 
     public void avanzarTurno() {
-        if (!estado.permiteAvanzar()) {
-            throw new IllegalStateException("La partida ya terminó");
+        verificarPartidaEnCurso();
+
+        int turnoInicial = turno.obtenerNumero();
+
+        while(partidaEnCurso() && turno.obtenerNumero() == turnoInicial){
+            avanzarFase();
         }
-        turno.avanzarTurno();
-        estado = estado.evaluar(turno.ultimoTurnoCompletado(), redElectrica.getEnergia(), tablero.cantidadDeMechs());
+    }
+
+    public Fase faseActual(){
+        return turno.faseActual();
+    }
+
+    public int numeroTurno(){
+        return turno.obtenerNumero();
+    }
+
+    public boolean partidaEnCurso(){
+        return estado.permiteAvanzar();
+    }
+
+    private void verificarPartidaEnCurso(){
+        if(!partidaEnCurso()){
+            throw new IllegalStateException("La partida ya termino");
+        }
+    }
+
+    public Fase avanzarFase(){
+        verificarPartidaEnCurso();
+
+        Fase faseEjecutada = turno.faseActual();
+        int numero = turno.obtenerNumero();
+
+        Fase siguiente = turno.avanzarFase();
+
+        if(faseEjecutada.requiereEvaluarPartida()){
+            estado = estado.evaluar(numero, redElectrica.getEnergia(), tablero.cantidadDeMechs() );
+        }
+        return siguiente;
     }
 
     public RedElectrica getRedElectrica() {
