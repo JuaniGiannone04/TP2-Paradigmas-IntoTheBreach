@@ -45,6 +45,10 @@ public class FaseVek implements Fase {
     }
 
     private void ejecutarDecision(Vek vek, DecisionVek decision) {
+        if(decision == null){
+            return;
+        }
+
         Casilla origen = vek.getCasillaActual();
         Casilla destino = decision.getDestino();
 
@@ -52,10 +56,10 @@ public class FaseVek implements Fase {
             origen.moverUnidadHacia(destino);
         }
 
-        if(vek.getVidaActual() > 0){
-            Direccion direccionAtaque = decision.getDireccionAtaque();
-            AtaqueAnunciado ataqueAnunciado = new AtaqueAnunciado(vek, direccionAtaque);
-            registrarAtaque(ataqueAnunciado);
+        Direccion direccionAtaque = decision.getDireccionAtaque();
+
+        if(vek.getVidaActual() > 0 && direccionAtaque != null){
+            registrarAtaque(new AtaqueAnunciado(vek, direccionAtaque));
         }
     }
 

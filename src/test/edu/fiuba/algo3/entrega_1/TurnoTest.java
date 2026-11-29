@@ -557,5 +557,59 @@ public class TurnoTest {
         assertEquals(4, red.getEnergia());
     }
 
+    @Test
+    public void test29VekSinObjetivosNoSeMueveNiAnunciaAtaque(){
+        Casilla origen = new Casilla(new Suelo());
+        Casilla destino = new Casilla(new Suelo());
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
+        Vek vek = new Saltador();
+        origen.colocarUnidad(vek);
+
+        Tablero tablero =  new Tablero(List.of(origen, destino));
+        Turno turno = new Turno(tablero);
+
+        FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
+
+        assertSame(vek, origen.getUnidad());
+        assertFalse(destino.estaOcupada());
+        assertEquals(0, faseJugador.obtenerAtaquesAnunciados().size());
+
+    }
+
+    @Test
+    public void test30VekSeAcercaAUnEdificioSinAnunciarAtaques(){
+        RedElectrica red =  new RedElectrica(5);
+        Casilla[] casillas = new Casilla[6];
+
+        for(int i = 0; i < 5; i++){
+            casillas[i] = new Casilla(new Suelo());
+        }
+        casillas[5] = new Casilla(new Edificio(red));
+
+        for(int i = 0; i < 5; i++){
+            casillas[i].conectarVecina(Direccion.ESTE, casillas[i + 1]);
+            casillas[i + 1].conectarVecina(Direccion.OESTE, casillas[i]);
+        }
+
+        Vek vek  = new Saltador();
+        casillas[0].colocarUnidad(vek);
+
+        Tablero tablero =  new Tablero(List.of(casillas));
+        Turno  turno = new Turno(tablero);
+
+        FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
+
+        assertSame(vek, casillas[3].getUnidad());
+        assertFalse(casillas[0].estaOcupada());
+        assertTrue(faseJugador.obtenerAtaquesAnunciados().isEmpty());
+
+        turno.avanzarFase();
+        turno.avanzarFase();
+
+        assertEquals(5, red.getEnergia());
+    }
 
 }
