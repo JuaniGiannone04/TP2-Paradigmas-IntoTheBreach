@@ -17,8 +17,11 @@ public class GeneradorDeFases {
     }
 
     public List<Fase> generarFases(){
+        return this.generarFases(new Emergencia());
+    }
+
+    public List<Fase> generarFases(Emergencia emergencia){
         AtaquesAnunciados ataques = new AtaquesAnunciados();
-        Emergencia emergencia = new Emergencia();
 
         FaseVek faseVek = new FaseVek(ataques, emergencia, ia);
         FaseJugador faseJugador = new FaseJugador(ataques, emergencia);

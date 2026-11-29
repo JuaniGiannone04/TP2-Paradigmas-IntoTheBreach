@@ -2,6 +2,8 @@ package edu.fiuba.algo3.modelo;
 
 import edu.fiuba.algo3.modelo.arma.*;
 import edu.fiuba.algo3.modelo.terreno.*;
+import edu.fiuba.algo3.modelo.turno.AparicionVek;
+import edu.fiuba.algo3.modelo.turno.Emergencia;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
@@ -94,7 +96,18 @@ public class GeneradorDeTablero {
         grilla[1][2].colocarUnidad(new Saltador());
         grilla[1][4].colocarUnidad(new Avispon());
         grilla[2][6].colocarUnidad(new Luciernaga());
+    }
 
+    public Emergencia crearEmergencia(Tablero tablero){
+        List<Casilla> casillas = tablero.obtenerCasillas();
+
+        return new Emergencia(List.of(
+                new AparicionVek(casillas.get(0 * DIMENSION + 4), new Saltador()),
+                new AparicionVek(casillas.get(0 * DIMENSION + 6), new Avispon()),
+                new AparicionVek(casillas.get(3 * DIMENSION + 0), new Luciernaga()),
+                new AparicionVek(casillas.get(4 * DIMENSION + 7), new Saltador()),
+                new AparicionVek(casillas.get(5 * DIMENSION + 0), new Luciernaga())
+        ));
 
     }
 }

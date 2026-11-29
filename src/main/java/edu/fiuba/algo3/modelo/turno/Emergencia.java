@@ -3,41 +3,50 @@ package edu.fiuba.algo3.modelo.turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
+import java.util.ArrayDeque;
+import java.util.List;
 import java.util.Optional;
+import java.util.Queue;
 
 public class Emergencia {
 
-    private Vek vekEmergente;
-    private Casilla casillaMarcada;
+    private final Queue<AparicionVek> pendientes;
+    private AparicionVek aparicionActual;
 
-    public void programar(Casilla casilla, Vek vek){
-        if(this.casillaMarcada != null){
-            throw new IllegalArgumentException("Ya se programo una emergencia");
+    public Emergencia() {
+        this(List.of());
+    }
+
+    public Emergencia(List<AparicionVek> apariciones) {
+        this.pendientes = new ArrayDeque<>(apariciones);
+    }
+
+    public void programar(Casilla casilla, Vek vek) {
+        if(aparicionActual != null) {
+            throw new IllegalStateException("Ya se programo una emergencia");
         }
 
         if(casilla == null || vek == null){
             throw new IllegalArgumentException("Valores de entrada invalidos");
         }
-        this.casillaMarcada = casilla;
-        this.vekEmergente = vek;
+        aparicionActual = new AparicionVek(casilla, vek);
+    }
+
+    public void programarSiguiente(){
+        if(aparicionActual == null) {
+            aparicionActual = pendientes.poll();
+        }
     }
 
     public Optional<Casilla> casillaMarcada(){
-        return Optional.ofNullable(this.casillaMarcada);
+        return Optional.ofNullable(aparicionActual).map(AparicionVek::casillaMarcada);
     }
 
     public void resolver(){
-        if(casillaMarcada != null){
-            if(casillaMarcada.estaOcupada()){
-                casillaMarcada.getUnidad().recibirDanio(1);
-            } else {
-                casillaMarcada.colocarUnidad(vekEmergente);
-            }
+        if (aparicionActual != null) {
+            aparicionActual.resolver();
+            aparicionActual = null;
         }
-        casillaMarcada = null;
-        vekEmergente = null;
     }
-
-
 
 }

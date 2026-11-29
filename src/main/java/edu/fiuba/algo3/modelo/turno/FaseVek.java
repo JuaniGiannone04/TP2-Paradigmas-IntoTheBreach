@@ -26,6 +26,7 @@ public class FaseVek implements Fase {
 
     public void ejecutar(Turno turno){
         turno.tablero().ifPresent(this :: ejecutarIA);
+        emergencia.programarSiguiente();
     }
 
     public void registrarAtaque(AtaqueAnunciado ataque){

@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo;
 
 import edu.fiuba.algo3.modelo.partida.EnCurso;
+import edu.fiuba.algo3.modelo.turno.Emergencia;
 import edu.fiuba.algo3.modelo.turno.FaseVek;
 import edu.fiuba.algo3.modelo.turno.GeneradorDeFases;
 import edu.fiuba.algo3.modelo.turno.Turno;
@@ -19,8 +20,12 @@ public class GeneradorDeJuego {
 
     public Juego crearJuego(){
         RedElectrica redElectrica = new RedElectrica(ENERGIAINICIAL);
+
         Tablero tablero = generadorDeTablero.crearTablero(redElectrica);
-        Turno turno = new Turno(tablero, generadorDeFases.generarFases());
+
+        Emergencia emergencia = generadorDeTablero.crearEmergencia(tablero);
+
+        Turno turno = new Turno(tablero, generadorDeFases.generarFases(emergencia));
 
         return new Juego(tablero, redElectrica, turno, new EnCurso());
     }
