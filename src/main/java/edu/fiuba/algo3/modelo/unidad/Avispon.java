@@ -8,7 +8,11 @@ import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 public class Avispon extends Vek {
 
     public Avispon() {
-        super(2, 4);
+        this(new Sano());
+    }
+
+    public Avispon(EstadoSalud estadoSalud) {
+        super(2, 4, estadoSalud);
     }
 
 //Hay que refactorizar la logica esta que rompe tell dont ask, demeter y todo lo qu es sagrado

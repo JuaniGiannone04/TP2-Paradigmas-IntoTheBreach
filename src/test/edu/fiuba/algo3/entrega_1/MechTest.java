@@ -277,5 +277,12 @@ public class MechTest {
         verify(arma, never()).atacar(origen, destino);
     }
 
+    @Test
+    public void test13MechUtilizaElEstadoDeSaludRecibido(){
+        Mech mech = new Mech(new Punio(), 4, 3, new Contaminado(), new PuedeAtacar());
 
+        mech.recibirDanio(1);
+
+        assertEquals(2, mech.getVidaActual());
+    }
 }

@@ -15,9 +15,9 @@ public abstract class Vek implements Unidad {
     private int movimientoMaximo;
 
 
-    protected Vek(int vidaInicial, int movimientoMaximo) {
+    protected Vek(int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud) {
         this.vidaActual = vidaInicial;
-        this.estadoSalud = new Sano();
+        this.estadoSalud = estadoSalud;
         this.estado = EstadoAccion.DISPONIBLE;
         this.movimientoMaximo = movimientoMaximo;
     }

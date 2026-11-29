@@ -9,9 +9,14 @@ import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 
 public class Saltador extends Vek {
 
-    public Saltador() {
-        super(2, 3);
+    public Saltador(){
+        this(new Sano());
     }
+
+    public Saltador(EstadoSalud estadoSalud) {
+        super(2, 3, estadoSalud);
+    }
+
     @Override
     public boolean puedeAtacarDesde(Casilla origen, Casilla objetivo) {
         return origen.esAdyacenteA(objetivo);

@@ -8,8 +8,13 @@ import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 
 public class Luciernaga extends Vek {
 // que reciba un arma por parametro la luciernaga tambien?
-    public Luciernaga() {
-        super(3, 2);
+
+    public Luciernaga(){
+        this(new Sano());
+    }
+
+    public Luciernaga(EstadoSalud estadoSalud) {
+        super(3, 2, estadoSalud);
 
     }
 

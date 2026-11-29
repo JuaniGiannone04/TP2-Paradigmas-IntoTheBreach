@@ -20,13 +20,18 @@ public class Mech implements Unidad {
     }
 
     public Mech(Arma arma, int vidaInicial, int movimientoMaximo) {
+        this(arma, vidaInicial, movimientoMaximo, new Sano(), new PuedeAtacar());
+    }
+
+    public Mech(Arma arma, int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud, EstadoAtaque estadoAtaque) {
         this.arma = arma;
         this.vidaActual = vidaInicial;
         this.movimientoMaximo = movimientoMaximo;
         this.pasosRestantes = movimientoMaximo;
-        this.estadoSalud = new Sano();
-        this.estadoAtaque = new PuedeAtacar();
+        this.estadoSalud = estadoSalud;
+        this.estadoAtaque = estadoAtaque;
     }
+
 
     @Override
     public void darPaso() {
