@@ -2,6 +2,7 @@ package edu.fiuba.algo3.modelo.turno;
 
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Celda;
+import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
 import java.util.*;
@@ -24,6 +25,10 @@ public class FaseJugador implements Fase {
     public void ejecutar(Turno turno) {}
 
     public void reiniciar(){
+        for(Mech mech: mechsQueAtacaron){
+            mech.reiniciarPasos();
+        }
+
         movimientos.clear();
         mechsQueAtacaron.clear();
         deshacerDisponible = true;
@@ -37,7 +42,7 @@ public class FaseJugador implements Fase {
         return emergencia.casillaMarcada();
     }
 
-    public void moverMech(Mech mech, Casilla origen, Casilla destino) {
+    public void moverMech(Mech mech, Casilla origen, List<Direccion> camino) {
         if (mechsQueAtacaron.contains(mech)) {
             throw new IllegalStateException("El Mech ya atacó en este turno");
         }
@@ -45,8 +50,8 @@ public class FaseJugador implements Fase {
             throw new IllegalStateException("El Mech ya se movió en este turno");
         }
 
-        MovimientoEjecutado movimiento = new MovimientoEjecutado(mech, origen, destino);
-        movimiento.ejecutar();
+        MovimientoEjecutado movimiento = new MovimientoEjecutado(mech, origen);
+        movimiento.ejecutar(camino);
         movimientos.put(mech, movimiento);
     }
 

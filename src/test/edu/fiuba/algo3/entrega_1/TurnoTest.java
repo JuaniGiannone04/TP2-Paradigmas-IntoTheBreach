@@ -32,11 +32,16 @@ public class TurnoTest {
     public void test01DeshacerMovimientoDeMechQueNoAtacoVuelveASuPosicionAnterior() {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+
         Mech mech = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(mech);
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
 
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
 
         assertSame(mech, origen.getUnidad());
@@ -48,11 +53,16 @@ public class TurnoTest {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
         Casilla objetivo = new Casilla(new Suelo());
+
         Mech mech = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(mech);
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
 
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.atacarConMech(mech, destino, objetivo);
 
         assertThrows(IllegalStateException.class, () -> faseJugador.deshacerMovimiento(mech));
@@ -64,13 +74,20 @@ public class TurnoTest {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino1 = new Casilla(new Suelo());
         Casilla destino2 = new Casilla(new Suelo());
+
         Mech mech = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(mech);
+
+        origen.conectarVecina(Direccion.ESTE, destino1);
+        destino1.conectarVecina(Direccion.OESTE, origen);
+        destino1.conectarVecina(Direccion.ESTE, destino2);
+        destino2.conectarVecina(Direccion.OESTE, destino1);
+
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
 
-        faseJugador.moverMech(mech, origen, destino1);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
-        faseJugador.moverMech(mech, origen, destino2);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
 
         assertThrows(IllegalStateException.class, () -> faseJugador.deshacerMovimiento(mech));
     }
@@ -115,12 +132,17 @@ public class TurnoTest {
     public void test08AlNuevoTurnoSePuedeDeshacerDeNuevo() {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+
         Mech mech = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(mech);
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
         Turno turno = new Turno();
 
         FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
 
         for (int i = 0; i < 4; i++) {
@@ -128,7 +150,7 @@ public class TurnoTest {
         }
         faseJugador = (FaseJugador) turno.faseActual();
 
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
 
         assertSame(mech, origen.getUnidad());
@@ -171,13 +193,20 @@ public class TurnoTest {
         Casilla origen = new Casilla(new Suelo());
         Casilla objetivo = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+
         Mech mech = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(mech);
+
+        origen.conectarVecina(Direccion.ESTE, objetivo);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
 
         faseJugador.atacarConMech(mech, origen, objetivo);
 
-        assertThrows(IllegalStateException.class, () -> faseJugador.moverMech(mech, origen, destino));
+
+
+        assertThrows(IllegalStateException.class, () -> faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE)));
     }
 
     @Test
@@ -195,6 +224,7 @@ public class TurnoTest {
     public void test14DeshacerMovimientoSobreAcidoQuitaLaContaminacion() {
         Casilla origen = new Casilla(new Suelo());
         Casilla acido = new Casilla(new Acido());
+
         origen.conectarVecina(Direccion.ESTE, acido);
         acido.conectarVecina(Direccion.OESTE, origen);
 
@@ -202,7 +232,7 @@ public class TurnoTest {
         origen.colocarUnidad(mech);
 
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
-        faseJugador.moverMech(mech, origen, acido);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         assertTrue(mech.estaContaminado());
 
         faseJugador.deshacerMovimiento(mech);
@@ -214,6 +244,7 @@ public class TurnoTest {
     public void test15DeshacerNoQuitaUnaContaminacionAnterior() {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+
         origen.conectarVecina(Direccion.ESTE, destino);
         destino.conectarVecina(Direccion.OESTE, origen);
 
@@ -222,7 +253,7 @@ public class TurnoTest {
         origen.colocarUnidad(mech);
 
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
 
         assertTrue(mech.estaContaminado());
@@ -235,6 +266,13 @@ public class TurnoTest {
         Casilla objetivo = new Casilla(new Suelo());
         Casilla otroOrigen = new Casilla(new Suelo());
         Casilla otroDestino = new Casilla(new Suelo());
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+        otroOrigen.conectarVecina(Direccion.ESTE, otroDestino);
+        otroDestino.conectarVecina(Direccion.OESTE, otroOrigen);
+
+
         Mech primero = new Mech(mock(Arma.class), 3);
         Mech segundo = new Mech(mock(Arma.class), 3);
         origen.colocarUnidad(primero);
@@ -243,9 +281,10 @@ public class TurnoTest {
         Turno turno = new Turno();
         FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
 
-        faseJugador.moverMech(primero, origen, destino);
+
+        faseJugador.moverMech(primero, origen, List.of(Direccion.ESTE));
         faseJugador.atacarConMech(primero, destino, objetivo);
-        faseJugador.moverMech(segundo, otroOrigen, otroDestino);
+        faseJugador.moverMech(segundo, otroOrigen, List.of(Direccion.ESTE));
 
         assertThrows(IllegalStateException.class, () -> faseJugador.deshacerMovimiento(primero));
 
@@ -392,21 +431,27 @@ public class TurnoTest {
     public void test23NoSePuedeMoverUnMechDesdeLaCasillaDeOtro() {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+        Casilla otroOrigen = new Casilla(new Suelo());
+
         origen.conectarVecina(Direccion.ESTE, destino);
         destino.conectarVecina(Direccion.OESTE, origen);
+        otroOrigen.conectarVecina(Direccion.OESTE, destino);
+        destino.conectarVecina(Direccion.ESTE, otroOrigen);
 
         Mech mechSeleccionado = new Mech(new Punio(), 3);
         Mech mechEnOrigen = new Mech(new Punio(), 3);
+
         origen.colocarUnidad(mechEnOrigen);
+        otroOrigen.colocarUnidad(mechSeleccionado);
 
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
 
         assertThrows(IllegalStateException.class,
-                () -> faseJugador.moverMech(mechSeleccionado, origen, destino));
+                () -> faseJugador.moverMech(mechSeleccionado, origen, List.of(Direccion.ESTE)));
         assertSame(mechEnOrigen, origen.getUnidad());
         assertFalse(destino.estaOcupada());
 
-        faseJugador.moverMech(mechEnOrigen, origen, destino);
+        faseJugador.moverMech(mechEnOrigen, origen, List.of(Direccion.ESTE));
 
         assertSame(mechEnOrigen, destino.getUnidad());
         assertFalse(origen.estaOcupada());
@@ -416,6 +461,7 @@ public class TurnoTest {
     public void test24RechazarDeshacerConservaElMovimientoRegistrado() {
         Casilla origen = new Casilla(new Suelo());
         Casilla destino = new Casilla(new Suelo());
+
         origen.conectarVecina(Direccion.ESTE, destino);
         destino.conectarVecina(Direccion.OESTE, origen);
 
@@ -423,15 +469,15 @@ public class TurnoTest {
         origen.colocarUnidad(mech);
 
         FaseJugador faseJugador = (FaseJugador) new Turno().avanzarFase();
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
         faseJugador.deshacerMovimiento(mech);
-        faseJugador.moverMech(mech, origen, destino);
+        faseJugador.moverMech(mech, origen, List.of(Direccion.ESTE));
 
         assertThrows(IllegalStateException.class, () -> faseJugador.deshacerMovimiento(mech));
         assertSame(mech, destino.getUnidad());
         assertFalse(origen.estaOcupada());
 
-        assertThrows(IllegalStateException.class, () -> faseJugador.moverMech(mech, destino, origen));
+        assertThrows(IllegalStateException.class, () -> faseJugador.moverMech(mech, destino, List.of(Direccion.OESTE)));
         assertSame(mech, destino.getUnidad());
         assertFalse(origen.estaOcupada());
     }

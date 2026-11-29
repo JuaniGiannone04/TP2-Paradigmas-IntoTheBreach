@@ -1,28 +1,32 @@
 package edu.fiuba.algo3.modelo.turno;
 
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.unidad.EstadoSalud;
 import edu.fiuba.algo3.modelo.unidad.Mech;
+
+import java.util.List;
 
 public class MovimientoEjecutado {
 
     private final Mech mech;
     private final Casilla origen;
-    private final Casilla destino;
+    private Casilla destino;
+    private final int pasosAnteriores;
     private final EstadoSalud estadoAnterior;
 
-    public MovimientoEjecutado(Mech mech, Casilla origen, Casilla destino) {
+    public MovimientoEjecutado(Mech mech, Casilla origen) {
         this.mech = mech;
         this.origen = origen;
-        this.destino = destino;
         this.estadoAnterior = mech.obtenerEstadoSalud();
+        this.pasosAnteriores = mech.guardarPasos();
     }
 
-    public void ejecutar() {
-        if (origen.getUnidad() != mech){
+    public void ejecutar(List<Direccion> camino) {
+        if (!origen.contieneUnidad(mech)){
             throw new IllegalStateException("El Mech indicado no está en la casilla de origen");
         }
-        origen.moverUnidadHacia(destino);
+        this.destino = origen.moverUnidadPor(camino);
     }
 
     public void deshacer() {
@@ -32,6 +36,7 @@ public class MovimientoEjecutado {
 
         destino.moverUnidadHacia(origen);
         mech.restaurarEstadoSalud(estadoAnterior);
+        mech.restaurarPasos(pasosAnteriores);
     }
 
 }
