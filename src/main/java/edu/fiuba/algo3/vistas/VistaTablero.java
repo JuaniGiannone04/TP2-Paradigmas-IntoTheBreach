@@ -29,9 +29,9 @@ public class VistaTablero extends Pane {
     }
 
     public VistaCasilla obtenerVistaEn(int columna, int fila) {
-        for (VistaCasilla vc : vistasCasilla) {
-            if (vc.getColumna() == columna && vc.getFila() == fila) {
-                return vc;
+        for (VistaCasilla vistaCasilla : vistasCasilla) {
+            if (vistaCasilla.getColumna() == columna && vistaCasilla.getFila() == fila) {
+                return vistaCasilla;
             }
         }
         throw new IllegalArgumentException("No existe la casilla " + columna + "," + fila);

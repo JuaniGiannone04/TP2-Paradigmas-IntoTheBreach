@@ -3,8 +3,8 @@ package edu.fiuba.algo3.controllers;
 import edu.fiuba.algo3.modelo.turno.FaseJugador;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.vistas.*;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 
@@ -18,10 +18,10 @@ public class ControladorDeMovimiento {
 
     private final FaseJugador faseJugador;
     private final Map<VistaCasilla, Casilla> casillaPorVista = new HashMap<>();
-    private final Map<Casilla, VistaCasilla> vistaPorCasilla = new HashMap<>();
     private final Map<VistaMech, VistaCasilla> casillasAnteriores = new HashMap<>();
     private final Button botonDeshacer;
     private final VistaMensaje mensaje;
+    private final Tablero tablero;
 
     private VistaCasilla origen;
     private VistaMech mechSeleccionado;
@@ -34,16 +34,15 @@ public class ControladorDeMovimiento {
         this.botonDeshacer = botonDeshacer;
         this.botonDeshacer.setVisible(false);
         this.botonDeshacer.setOnAction(e -> deshacer());
+        this.tablero = tablero;
+
 
         List<Casilla> casillas = tablero.obtenerCasillas();
-        for (Node nodo : vistaTablero.getChildren()) {
-            if (nodo instanceof VistaCasilla) {
-                VistaCasilla vista = (VistaCasilla) nodo;
-                Casilla casilla = casillas.get(vista.getFila() * DIMENSION + vista.getColumna());
-                casillaPorVista.put(vista, casilla);
-                vistaPorCasilla.put(casilla, vista);
-                vista.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> alClickear(vista));
-            }
+        for (int indice = 0; indice < casillas.size(); indice++) {
+            Casilla casilla = casillas.get(indice);
+            VistaCasilla vista = vistaTablero.obtenerVistaEn(indice % DIMENSION, indice / DIMENSION);
+            casillaPorVista.put(vista, casilla);
+            vista.addEventHandler(MouseEvent.MOUSE_CLICKED, evento -> alClickear(vista));
         }
     }
 
@@ -69,12 +68,23 @@ public class ControladorDeMovimiento {
     }
 
     private void mover(VistaCasilla destino) {
+        Casilla casillaOrigen = casillaPorVista.get(origen);
+        Casilla casillaDestino = casillaPorVista.get(destino);
+        Mech mech = mechSeleccionado.getMech();
+
+        List<Casilla> alcanzables = tablero.casillasAlcanzablesDesde(
+                casillaOrigen, mech, mech.getMovimientoMaximo());
+
+        if (!alcanzables.contains(casillaDestino)) {
+            mensaje.mostrar("El Mech solo puede moverse hasta "
+                    + mech.getMovimientoMaximo() + " casillas");
+            return;
+        }
+
         try {
-            faseJugador.moverMech(mechSeleccionado.getMech(),
-                    casillaPorVista.get(origen), casillaPorVista.get(destino));
-        } catch (RuntimeException e) {
-            System.err.println("No se pudo mover: " + e.getMessage());
-            mensaje.mostrar(e.getMessage());
+            faseJugador.moverMech(mech, casillaOrigen, casillaDestino);
+        } catch (RuntimeException error) {
+            mensaje.mostrar(error.getMessage());
             return;
         }
 
@@ -101,8 +111,8 @@ public class ControladorDeMovimiento {
 
         try {
             faseJugador.deshacerMovimiento(mechSeleccionado.getMech());
-        } catch (RuntimeException e) {
-            mensaje.mostrar(e.getMessage());
+        } catch (RuntimeException error) {
+            mensaje.mostrar(error.getMessage());
             return;
         }
 
