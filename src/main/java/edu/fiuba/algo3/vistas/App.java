@@ -2,7 +2,10 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.ControladorDeMovimiento;
 import edu.fiuba.algo3.controllers.ControladorTablero;
+import edu.fiuba.algo3.modelo.GeneradorDeJuego;
+import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
+import edu.fiuba.algo3.modelo.turno.GeneradorDeFases;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -16,14 +19,18 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        Juego juego = new Juego();
+
+        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero(), new GeneradorDeFases());
+        Juego juego = generador.crearJuego();
+
+
         ControladorTablero controladorTablero = new GeneradorVistaTablero().generar(juego.getTablero());
         VistaTablero vistaTablero = controladorTablero.getVista();
         VistaRedElectrica vistaRed = new VistaRedElectrica(juego.getRedElectrica());
         VistaContadorEdificios vistaEdificios = new VistaContadorEdificios(juego.getTablero());
-        VistaPartida vistaPartida = new VistaPartida(juego.getTablero(), vistaTablero);
+        VistaPartida vistaPartida = new VistaPartida(juego, vistaTablero);
         controladorTablero.mostrarAtaquesAnunciados(
-                vistaPartida.getFaseJugador().getAtaquesAnunciados()
+                vistaPartida.getFaseJugador().obtenerAtaquesAnunciados()
         );
 
         Button botonDeshacer = new Button("↩ Deshacer");

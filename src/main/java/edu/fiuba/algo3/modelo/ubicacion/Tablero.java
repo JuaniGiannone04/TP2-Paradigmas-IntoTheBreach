@@ -28,42 +28,73 @@ public class Tablero {
         Unidad unidad = origen.getUnidad();
         return this.casillasAlcanzablesDesde(origen, unidad, unidad.getMovimientoMaximo());
     }
-    public List<Casilla> casillasAlcanzablesDesde(Casilla origen, Unidad unidad, int alcance) {
+    public List<Casilla> casillasAlcanzablesDesde(
+            Casilla origen, Unidad unidad, int alcance) {
 
-        List<Casilla> alcanzables = new ArrayList<>();
+        return new ArrayList<>(
+                caminosAlcanzablesDesde(origen, unidad, alcance).keySet()
+        );
+    }
+
+    private Map<Casilla, List<Direccion>> caminosAlcanzablesDesde(
+            Casilla origen, Unidad unidad, int alcance) {
+
+        Map<Casilla, List<Direccion>> caminos = new LinkedHashMap<>();
         Queue<Casilla> pendientes = new ArrayDeque<>();
-        Map<Casilla, Integer> distancias = new HashMap<>();
 
+        caminos.put(origen, List.of());
         pendientes.add(origen);
-        distancias.put(origen, 0);
 
         while (!pendientes.isEmpty()) {
             Casilla actual = pendientes.remove();
-            int pasos = distancias.get(actual);
+            List<Direccion> camino = caminos.get(actual);
 
-            if (pasos >= alcance) {
+            if (camino.size() >= alcance) {
                 continue;
             }
 
             for (Direccion direccion : Direccion.values()) {
                 Celda vecina = actual.vecinaAl(direccion);
+
                 if (!(vecina instanceof Casilla)) {
                     continue;
                 }
+
                 Casilla siguiente = (Casilla) vecina;
 
-                if (!(siguiente.puedeSerOcupadaPor(unidad)) || distancias.containsKey(siguiente)) {
+                if (caminos.containsKey(siguiente) ||
+                        !siguiente.puedeSerOcupadaPor(unidad)) {
                     continue;
                 }
-                distancias.put(siguiente, pasos + 1);
+
+                List<Direccion> nuevoCamino = new ArrayList<>(camino);
+                nuevoCamino.add(direccion);
+
+                caminos.put(siguiente, nuevoCamino);
                 pendientes.add(siguiente);
-                alcanzables.add(siguiente);
             }
         }
 
-        return alcanzables;
+        caminos.remove(origen);
+
+        return caminos;
     }
 
+    public Optional<List<Direccion>> caminoHasta(
+            Casilla origen, Casilla destino) {
+
+        if (!origen.estaOcupada()) {
+            return Optional.empty();
+        }
+
+        Unidad unidad = origen.getUnidad();
+
+        return Optional.ofNullable(
+                caminosAlcanzablesDesde(
+                        origen, unidad, unidad.guardarPasos()
+                ).get(destino)
+        );
+    }
 
     public Casilla getCasillaInicial() {
         return this.casillas.get(0);

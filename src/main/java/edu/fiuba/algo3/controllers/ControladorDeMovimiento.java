@@ -2,6 +2,7 @@ package edu.fiuba.algo3.controllers;
 
 import edu.fiuba.algo3.modelo.turno.FaseJugador;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.vistas.*;
@@ -72,22 +73,14 @@ public class ControladorDeMovimiento {
         Casilla casillaDestino = casillaPorVista.get(destino);
         Mech mech = mechSeleccionado.getMech();
 
-        List<Casilla> alcanzables = tablero.casillasAlcanzablesDesde(
-                casillaOrigen, mech, mech.getMovimientoMaximo());
-
-        if (!alcanzables.contains(casillaDestino)) {
-            mensaje.mostrar("El Mech solo puede moverse hasta "
-                    + mech.getMovimientoMaximo() + " casillas");
-            return;
-        }
-
-        try {
-            faseJugador.moverMech(mech, casillaOrigen, casillaDestino);
+        try{
+            List<Direccion> camino = tablero.caminoHasta(casillaOrigen, casillaDestino).orElseThrow(
+                    () -> new IllegalArgumentException("La casilla destino no es alcanzable"));
+            faseJugador.moverMech(mech, casillaOrigen, camino);
         } catch (RuntimeException error) {
             mensaje.mostrar(error.getMessage());
             return;
         }
-
         VistaMech vista = mechSeleccionado;
         VistaCasilla salida = origen;
         salida.quitarUnidad();

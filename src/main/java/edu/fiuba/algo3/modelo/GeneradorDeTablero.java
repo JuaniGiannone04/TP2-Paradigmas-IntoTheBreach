@@ -89,13 +89,13 @@ public class GeneradorDeTablero {
     }
 
     public void colocarUnidadesIniciales(Casilla[][] grilla) {
-        grilla[6][1].colocarUnidad(new Mech(new Punio(), 3));
-        grilla[6][3].colocarUnidad(new Mech(new Canion(), 3));
-        grilla[6][5].colocarUnidad(new Mech(new Artilleria() , 2));
+        grilla[5][1].colocarUnidad(new Mech(new Punio(), 3));
+        grilla[4][7].colocarUnidad(new Mech(new Canion(), 3));
+        grilla[4][4].colocarUnidad(new Mech(new Artilleria() , 2));
 
-        grilla[1][2].colocarUnidad(new Saltador());
-        grilla[1][4].colocarUnidad(new Avispon());
-        grilla[2][6].colocarUnidad(new Luciernaga());
+        grilla[3][2].colocarUnidad(new Saltador());
+        grilla[4][3].colocarUnidad(new Avispon());
+        grilla[5][5].colocarUnidad(new Luciernaga());
     }
 
     public Emergencia crearEmergencia(Tablero tablero){
