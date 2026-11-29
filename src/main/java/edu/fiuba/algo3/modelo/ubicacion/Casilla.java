@@ -79,12 +79,35 @@ public class Casilla implements Celda {
         this.vecinaAl(direccion).recibir(ataque);
     }
 
-    @Override
-    public Optional<Casilla> primerBloqueoEn(Direccion direccion) {
-        if (this.detieneProyectil()) {
-            return Optional.of(this);
+    public boolean tieneLineaDeTiroHacia(Celda destino) {
+        if (this == destino || !this.estaEnLineaRectaCon(destino)) {
+            return false;
         }
-        return this.vecinaAl(direccion).primerBloqueoEn(direccion);
+        Direccion direccion = this.direccionHacia(destino);
+        return this.vecinaAl(direccion).impactaProyectilEn(direccion, destino);
+    }
+
+    @Override
+    public boolean impactaProyectilEn(Direccion direccion, Celda destino) {
+        if (this == destino) {
+            return this.detieneProyectil();
+        }
+        if (this.detieneProyectil()) {
+            return false;
+        }
+        return this.vecinaAl(direccion).impactaProyectilEn(direccion, destino);
+    }
+
+    public Celda primerImpactoHacia(Direccion direccion) {
+        return this.vecinaAl(direccion).primerImpactoDesdeAqui(direccion);
+    }
+
+    @Override
+    public Celda primerImpactoDesdeAqui(Direccion direccion) {
+        if (this.detieneProyectil()) {
+            return this;
+        }
+        return this.vecinaAl(direccion).primerImpactoDesdeAqui(direccion);
     }
 
     public void empujarEnTodasLasDirecciones() {

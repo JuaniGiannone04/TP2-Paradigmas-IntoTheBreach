@@ -4,7 +4,6 @@ import edu.fiuba.algo3.modelo.arma.Ataque;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface Celda {
     Celda vecinaAl(Direccion direccion);
@@ -17,7 +16,8 @@ public interface Celda {
 
     void empujarUnidadInterna(Direccion direccion);
     boolean recibirUnidadEmpujada(Unidad unidadEmpujada);
-    Optional<Casilla> primerBloqueoEn(Direccion direccion);
+    boolean impactaProyectilEn(Direccion direccion, Celda destino);
+    Celda primerImpactoDesdeAqui(Direccion direccion);
 
     Casilla avanzarMovimiento(Unidad unidad, List<Direccion> camino, int pasoActual);
 }

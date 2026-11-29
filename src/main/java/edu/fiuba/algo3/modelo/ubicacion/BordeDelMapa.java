@@ -48,8 +48,13 @@ public class BordeDelMapa implements Celda {
     }
 
     @Override
-    public Optional<Casilla> primerBloqueoEn(Direccion direccion) {
-        return Optional.empty();
+    public boolean impactaProyectilEn(Direccion direccion, Celda destino) {
+        return false;
+    }
+
+    @Override
+    public Celda primerImpactoDesdeAqui(Direccion direccion) {
+        return this;
     }
 
     @Override
