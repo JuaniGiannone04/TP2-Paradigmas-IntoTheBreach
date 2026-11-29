@@ -9,7 +9,10 @@ public class VistaTablero extends Pane {
     private static final double OFFSET_X = 350; // Centra el rombo en la ventana
     private static final double OFFSET_Y = 80;
 
+    private final List<VistaCasilla> vistasCasilla;
+
     public VistaTablero(List<VistaCasilla> vistasCasilla) {
+        this.vistasCasilla = vistasCasilla;
         this.setPrefSize(800, 600);
 
         for (VistaCasilla vista : vistasCasilla) {
@@ -23,5 +26,19 @@ public class VistaTablero extends Pane {
             vista.setLayoutY(y);
             this.getChildren().add(vista);
         }
+    }
+
+    public VistaCasilla obtenerVistaEn(int columna, int fila) {
+        for (VistaCasilla vc : vistasCasilla) {
+            if (vc.getColumna() == columna && vc.getFila() == fila) {
+                return vc;
+            }
+        }
+        throw new IllegalArgumentException("No existe la casilla " + columna + "," + fila);
+    }
+
+    public void colocar(VistaUnidad vistaUnidad, int columna, int fila) {
+        VistaCasilla vistaCasilla = obtenerVistaEn(columna, fila);
+        vistaCasilla.ponerUnidad(vistaUnidad);
     }
 }

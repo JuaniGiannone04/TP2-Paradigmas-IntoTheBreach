@@ -18,6 +18,7 @@ public class VistaCasilla extends StackPane {
     private final ImageView imagenTerreno;
     private final Polygon resaltado;
     private final ImageView imagenUnidad;
+    private VistaUnidad vistaUnidad;
 
     private static final Image IMG_SUELO = cargarImagen("/imagenes/terreno/suelo.png");
     private static final Image IMG_MONTANA = cargarImagen("/imagenes/terreno/montana.png");
@@ -81,4 +82,30 @@ public class VistaCasilla extends StackPane {
     public void quitarResaltado() {
         this.resaltado.setVisible(false);
     }
+
+    public void ponerUnidad(VistaUnidad unidad) {
+        if (this.vistaUnidad != null) {
+            throw new IllegalStateException("La casilla ya está ocupada");
+        }
+        this.vistaUnidad = unidad;
+        StackPane.setAlignment(unidad, Pos.TOP_CENTER);
+        unidad.setTranslateY(-30);
+        this.getChildren().add(unidad);
+    }
+
+    public VistaUnidad quitarUnidad() {
+        VistaUnidad retirada = this.vistaUnidad;
+        this.getChildren().remove(retirada);
+        this.vistaUnidad = null;
+        return retirada;
+    }
+
+    public VistaUnidad getVistaUnidad() {
+        return this.vistaUnidad;
+    }
+
+
+
+
+
 }
