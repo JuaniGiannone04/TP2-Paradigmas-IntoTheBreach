@@ -12,8 +12,12 @@ public class Juego {
     private final Turno turno;
     private EstadoPartida estado = new EnCurso();
 
-// se le puede inyectar el turno y creo el tablero tambien.
-
+    public Juego(Tablero tablero, RedElectrica redElectrica, Turno turno, EstadoPartida estado){
+        this.tablero = tablero;
+        this.redElectrica = redElectrica;
+        this.turno = turno;
+        this.estado = estado;
+    }
 
     public Juego() {
         this.redElectrica = new RedElectrica(ENERGIA_INICIAL);
