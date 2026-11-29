@@ -39,4 +39,8 @@ public class MovimientoEjecutado {
         mech.restaurarPasos(pasosAnteriores);
     }
 
+    public boolean puedeDeshacerse() {
+        return destino != null && destino.contieneUnidad(mech) && origen.puedeSerOcupadaPor(mech);
+    }
+
 }

@@ -177,4 +177,21 @@ public class Tablero {
     public int cantidadDeEdificios() {
         return obtenerCasillasConEdificios().size();
     }
+
+    public List<Casilla> objetivosValidosDe(Mech mech){
+        List<Casilla> objetivosValidos = new ArrayList<>();
+
+        Optional<Casilla> origen = this.buscarCasillaDe(mech);
+
+        if(origen.isEmpty()){
+            return objetivosValidos;
+        }
+
+        for(Casilla destino : this.casillas){
+            if(mech.esObbjetivoValido(origen.get(), destino)){
+                objetivosValidos.add(destino);
+            }
+        }
+        return objetivosValidos;
+    }
 }

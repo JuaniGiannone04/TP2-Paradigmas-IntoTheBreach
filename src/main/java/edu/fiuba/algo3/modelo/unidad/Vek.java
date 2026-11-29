@@ -67,7 +67,7 @@ public abstract class Vek implements Unidad {
 
     @Override
     public boolean estaContaminado() {
-        return false;
+        return estadoSalud.estaContaminado();
     }
 
     public AtaqueAnunciado anunciaAtaque(Casilla origen) {

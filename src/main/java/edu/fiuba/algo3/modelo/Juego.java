@@ -36,6 +36,14 @@ public class Juego {
         }
     }
 
+    public boolean fueGanada(){
+        return estado.fueGanada();
+    }
+
+    public int cantidadVeksEliminados(){
+        return tablero.cantidadDeVeksEliminados();
+    }
+
     public Fase faseActual(){
         return turno.faseActual();
     }

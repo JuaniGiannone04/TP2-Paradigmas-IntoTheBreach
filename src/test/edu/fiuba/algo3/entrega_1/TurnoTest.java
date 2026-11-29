@@ -659,7 +659,7 @@ public class TurnoTest {
     }
 
     @Test
-    public void vekEmergenteEliminadoSeContabilizaEnTablero() {
+    public void test31vekEmergenteEliminadoSeContabilizaEnTablero() {
         Casilla casilla = new Casilla(new Suelo());
         Tablero tablero = new Tablero(List.of(casilla));
 

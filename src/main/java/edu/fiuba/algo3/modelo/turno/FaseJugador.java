@@ -83,4 +83,18 @@ public class FaseJugador implements Fase {
         mech.atacar(origen, destino);
         mechsQueAtacaron.add(mech);
     }
+
+    public boolean puedeMover(Mech mech) {
+        return mech.getVidaActual() > 0 && !movimientos.containsKey(mech) && !mechsQueAtacaron.contains(mech);
+    }
+
+    public boolean deshacerDisponible() {
+        return deshacerDisponible;
+    }
+
+    public boolean puedeDeshacerMovimiento(Mech mech){
+        MovimientoEjecutado movimiento = movimientos.get(mech);
+
+        return deshacerDisponible && movimiento != null && !mechsQueAtacaron.contains(mech) && movimiento.puedeDeshacerse();
+    }
 }
