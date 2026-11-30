@@ -10,15 +10,21 @@ import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class VistaPartida {
 
     private static final int DIMENSION  = 8;
     private final FaseJugador faseJugador;
+    private final Tablero tablero;
+    private final VistaTablero vistaTablero;
 
 
     public VistaPartida(Juego juego, VistaTablero vistaTablero) {
+        this.tablero = juego.getTablero();
+        this.vistaTablero = vistaTablero;
 
         List<Casilla> casillasModelo = juego.getTablero().obtenerCasillas();
 
@@ -32,6 +38,7 @@ public class VistaPartida {
         colocarVek(casillasModelo, vistaTablero, TipoDeVek.AVISPON, 3, 4);
 
         this.faseJugador = (FaseJugador) juego.avanzarFase();
+        actualizarUnidades();
     }
 
     public FaseJugador getFaseJugador() {
@@ -56,4 +63,60 @@ public class VistaPartida {
         vistaTablero.colocar(new VistaVek(tipo, vek), columna, fila);
 
     }
+
+    public void actualizarUnidades() {
+        List<Casilla> casillas = tablero.obtenerCasillas();
+        Map<Unidad, VistaUnidad> vistas = new HashMap<>();
+
+        for (int i = 0; i < casillas.size(); i++) {
+            VistaCasilla vistaCasilla = vistaTablero.obtenerVistaEn(i % DIMENSION, i / DIMENSION);
+
+            VistaUnidad vistaUnidad = vistaCasilla.getVistaUnidad();
+
+            if (vistaUnidad != null) {
+                vistas.put(vistaUnidad.obtenerUnidad(), vistaUnidad);
+                vistaCasilla.quitarUnidad();
+            }
+        }
+
+        for (int i = 0; i < casillas.size(); i++) {
+            Casilla casilla = casillas.get(i);
+
+            if (!casilla.estaOcupada()) {
+                continue;
+            }
+
+            Unidad unidad = casilla.getUnidad();
+            VistaUnidad vistaUnidad = vistas.get(unidad);
+
+            if (vistaUnidad == null) {
+                vistaUnidad = crearVistaVek((Vek) unidad);
+            }
+
+            int columna = i % DIMENSION;
+            int fila = i / DIMENSION;
+
+            if (vistaUnidad instanceof VistaMech) {
+                ((VistaMech) vistaUnidad).ubicarEn(vistaTablero, columna, fila);
+            } else {
+                vistaTablero.colocar(vistaUnidad, columna, fila);
+            }
+        }
+    }
+        private VistaVek crearVistaVek(Vek vek){
+            if(vek instanceof Saltador){
+                return new VistaVek(TipoDeVek.SALTADOR, vek);
+            }
+
+            if(vek instanceof Luciernaga){
+                return new VistaVek(TipoDeVek.LUCIERNAGA, vek);
+            }
+
+            if(vek instanceof Avispon){
+                return new VistaVek(TipoDeVek.AVISPON, vek);
+            }
+            throw new IllegalArgumentException("Tipo de vek desconocido");
+        }
+
+
 }

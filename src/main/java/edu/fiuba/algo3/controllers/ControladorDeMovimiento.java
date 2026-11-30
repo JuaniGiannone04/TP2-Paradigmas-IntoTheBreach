@@ -19,18 +19,19 @@ public class ControladorDeMovimiento {
 
     private final FaseJugador faseJugador;
     private final Map<VistaCasilla, Casilla> casillaPorVista = new HashMap<>();
-    private final Map<VistaMech, VistaCasilla> casillasAnteriores = new HashMap<>();
     private final Button botonDeshacer;
     private final VistaMensaje mensaje;
     private final Tablero tablero;
+    private final VistaPartida vistaPartida;
 
     private VistaCasilla origen;
     private VistaMech mechSeleccionado;
 
     public ControladorDeMovimiento(VistaTablero vistaTablero, Tablero tablero,
-                                   FaseJugador faseJugador,
+                                   VistaPartida vistaPartida,
                                    Button botonDeshacer, VistaMensaje mensaje) {
-        this.faseJugador = faseJugador;
+        this.vistaPartida = vistaPartida;
+        this.faseJugador = vistaPartida.getFaseJugador();
         this.mensaje = mensaje;
         this.botonDeshacer = botonDeshacer;
         this.botonDeshacer.setVisible(false);
@@ -61,11 +62,14 @@ public class ControladorDeMovimiento {
 
     private void seleccionar(VistaCasilla vista, VistaMech mech) {
         deseleccionar();
+
         origen = vista;
         mechSeleccionado = mech;
+
         origen.resaltarSeleccion();
         mech.seleccionar();
-        botonDeshacer.setVisible(casillasAnteriores.containsKey(mech));
+
+        botonDeshacer.setVisible(faseJugador.puedeDeshacerMovimiento(mech.getMech()));
     }
 
     private void mover(VistaCasilla destino) {
@@ -81,24 +85,12 @@ public class ControladorDeMovimiento {
             mensaje.mostrar(error.getMessage());
             return;
         }
-        VistaMech vista = mechSeleccionado;
-        VistaCasilla salida = origen;
-        salida.quitarUnidad();
-        destino.ponerUnidad(vista);
-        casillasAnteriores.put(vista, salida);
+        vistaPartida.actualizarUnidades();
         deseleccionar();
     }
 
     private void deshacer() {
-        if (mechSeleccionado == null || origen == null) {
-            return;
-        }
-        VistaCasilla anterior = casillasAnteriores.get(mechSeleccionado);
-        if (anterior == null) {
-            return;
-        }
-        if (anterior.getVistaUnidad() != null) {
-            mensaje.mostrar("No se puede deshacer: la casilla anterior está ocupada");
+        if (mechSeleccionado == null) {
             return;
         }
 
@@ -109,11 +101,8 @@ public class ControladorDeMovimiento {
             return;
         }
 
-        VistaMech vista = mechSeleccionado;
-        origen.quitarUnidad();
-        anterior.ponerUnidad(vista);
-        casillasAnteriores.remove(vista);
         deseleccionar();
+        vistaPartida.actualizarUnidades();
     }
 
     private void deseleccionar() {

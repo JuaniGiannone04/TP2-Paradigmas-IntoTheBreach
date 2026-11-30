@@ -42,7 +42,7 @@ public class App extends Application {
         new ControladorDeMovimiento(
                 vistaTablero,
                 juego.getTablero(),
-                vistaPartida.getFaseJugador(),
+                vistaPartida,
                 botonDeshacer,
                 mensaje
         );
