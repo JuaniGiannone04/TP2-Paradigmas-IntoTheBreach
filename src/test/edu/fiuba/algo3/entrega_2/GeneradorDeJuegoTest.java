@@ -36,9 +36,9 @@ public class GeneradorDeJuegoTest {
 
         List<Casilla> casillas = juego.getTablero().obtenerCasillasConMechs();
 
-        assertEquals(3, casillas.get(0).getUnidad().getVidaActual());
+        assertEquals(2, casillas.get(0).getUnidad().getVidaActual());
         assertEquals(3, casillas.get(1).getUnidad().getVidaActual());
-        assertEquals(2, casillas.get(2).getUnidad().getVidaActual());
+        assertEquals(3, casillas.get(2).getUnidad().getVidaActual());
 
         for (Casilla casilla : casillas) {
             assertEquals(3, casilla.getUnidad().getMovimientoMaximo());

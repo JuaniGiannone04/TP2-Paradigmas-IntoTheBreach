@@ -25,7 +25,7 @@ public class FaseJugador implements Fase {
     public void ejecutar(Turno turno) {}
 
     public void reiniciar(){
-        for(Mech mech: mechsQueAtacaron){
+        for(Mech mech: movimientos.keySet()){
             mech.reiniciarPasos();
         }
 

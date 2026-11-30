@@ -680,4 +680,30 @@ public class TurnoTest {
         assertEquals(1, tablero.cantidadDeVeksEliminados());
     }
 
+    @Test
+    public void test32MechRecuperaSusPasosAunqueNoHayaAtacado() {
+        Casilla origen = new Casilla(new Suelo());
+        Casilla destino = new Casilla(new Suelo());
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+
+        Mech mech = new Mech(new Punio(), 3);
+        origen.colocarUnidad(mech);
+
+        Turno turno = new Turno();
+
+        FaseJugador faseJugador =
+                (FaseJugador) turno.avanzarFase();
+
+        faseJugador.moverMech(
+                mech, origen, List.of(Direccion.ESTE));
+
+        assertEquals(2, mech.guardarPasos());
+
+        turno.avanzarTurno();
+
+        assertEquals(3, mech.guardarPasos());
+    }
+
 }
