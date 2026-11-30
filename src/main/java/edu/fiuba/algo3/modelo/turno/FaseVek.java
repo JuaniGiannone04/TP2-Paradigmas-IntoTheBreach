@@ -11,29 +11,45 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.IA.DecisionVek;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class FaseVek implements Fase {
 
-    private final List<AtaqueAnunciado> ataquesAnunciados = new ArrayList<>();
-    private final FaseEmergencia emergencia = new FaseEmergencia();
+    private final AtaquesAnunciados ataquesAnunciados;
+    private final Emergencia emergencia;
+    private final IAVek ia;
 
-    @Override
-    public FaseJugador ejecutar(Turno turno) {
+
+    public FaseVek(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia, IAVek ia) {
+        this.ataquesAnunciados = ataquesAnunciados;
+        this.emergencia = emergencia;
+        this.ia = ia;
+    }
+
+    public void ejecutar(Turno turno){
         turno.tablero().ifPresent(this :: ejecutarIA);
-        return new FaseJugador(List.copyOf(ataquesAnunciados), emergencia);
+        emergencia.programarSiguiente();
+    }
+
+    public void registrarAtaque(AtaqueAnunciado ataque){
+        ataquesAnunciados.registrar(ataque);
+    }
+
+    public void programarEmergencia(Casilla casilla, Vek vek){
+        emergencia.programar(casilla, vek);
     }
 
     private void ejecutarIA(Tablero tablero) {
         for (Vek vek : tablero.obtenerVeks()) {
-            DecisionVek decision = new IAVek(tablero, vek).decidir();
+            DecisionVek decision = ia.decidir(tablero,vek);
             ejecutarDecision(vek, decision);
         }
 
     }
 
     private void ejecutarDecision(Vek vek, DecisionVek decision) {
+        if(decision == null){
+            return;
+        }
+
         Casilla origen = vek.getCasillaActual();
         Casilla destino = decision.getDestino();
 
@@ -41,15 +57,11 @@ public class FaseVek implements Fase {
             origen.moverUnidadHacia(destino);
         }
 
-        if(vek.getVidaActual() > 0){
-            Direccion direccionAtaque = decision.getDireccionAtaque();
-            AtaqueAnunciado ataqueAnunciado = new AtaqueAnunciado(vek, direccionAtaque);
-            registrarAtaque(ataqueAnunciado);
-        }
-    }
+        Direccion direccionAtaque = decision.getDireccionAtaque();
 
-    public void programarEmergencia(Casilla casilla, Vek vek){
-        emergencia.programar(casilla, vek);
+        if(vek.getVidaActual() > 0 && direccionAtaque != null){
+            registrarAtaque(new AtaqueAnunciado(vek, direccionAtaque));
+        }
     }
 
 
@@ -64,11 +76,6 @@ public class FaseVek implements Fase {
             }
             origen.moverUnidadHacia(destino);
         }
-    }
-
-
-    public void registrarAtaque(AtaqueAnunciado ataque) {
-        ataquesAnunciados.add(ataque);
     }
 
 

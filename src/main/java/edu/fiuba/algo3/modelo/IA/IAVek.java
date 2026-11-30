@@ -9,16 +9,17 @@ import java.util.List;
 
 public class IAVek {
 
-    private final Tablero tablero;
-    private final Vek vek;
     private final PrioridadVek prioridades;
 
-    public IAVek(Tablero tablero, Vek vek) {
-        this.tablero = tablero;
-        this.vek = vek;
-        this.prioridades = new PrioridadEdificio(new PrioridadMech(new PrioridadAcercamiento(null)));}
+    public IAVek(PrioridadVek prioridades) {
+        this.prioridades = prioridades;
+    }
 
-    public DecisionVek decidir() {
+    public IAVek() {
+        this(new PrioridadEdificio(new PrioridadMech(new PrioridadAcercamiento(null))));
+    }
+
+    public DecisionVek decidir(Tablero tablero, Vek vek) {
 
         List<Casilla> alcanzables = new ArrayList<>();
 

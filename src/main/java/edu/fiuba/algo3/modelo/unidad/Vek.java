@@ -15,9 +15,9 @@ public abstract class Vek implements Unidad {
     private int movimientoMaximo;
 
 
-    protected Vek(int vidaInicial, int movimientoMaximo) {
+    protected Vek(int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud) {
         this.vidaActual = vidaInicial;
-        this.estadoSalud = new Sano();
+        this.estadoSalud = estadoSalud;
         this.estado = EstadoAccion.DISPONIBLE;
         this.movimientoMaximo = movimientoMaximo;
     }
@@ -67,7 +67,7 @@ public abstract class Vek implements Unidad {
 
     @Override
     public boolean estaContaminado() {
-        return false;
+        return estadoSalud.estaContaminado();
     }
 
     public AtaqueAnunciado anunciaAtaque(Casilla origen) {

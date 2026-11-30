@@ -10,10 +10,12 @@ import java.util.*;
 public class Tablero {
     private final List<Casilla> casillas;
     private final int cantidadInicialDeEdificios;
+    private final List<Vek> veksRegistrados;
 
     public Tablero(List<Casilla> casillas) {
         this.casillas = casillas;
         this.cantidadInicialDeEdificios = cantidadDeEdificios();
+        this.veksRegistrados = new ArrayList<>(this.obtenerVeks());
     }
 
     public int cantidadInicialDeEdificios() {
@@ -26,42 +28,73 @@ public class Tablero {
         Unidad unidad = origen.getUnidad();
         return this.casillasAlcanzablesDesde(origen, unidad, unidad.getMovimientoMaximo());
     }
-    public List<Casilla> casillasAlcanzablesDesde(Casilla origen, Unidad unidad, int alcance) {
+    public List<Casilla> casillasAlcanzablesDesde(
+            Casilla origen, Unidad unidad, int alcance) {
 
-        List<Casilla> alcanzables = new ArrayList<>();
+        return new ArrayList<>(
+                caminosAlcanzablesDesde(origen, unidad, alcance).keySet()
+        );
+    }
+
+    private Map<Casilla, List<Direccion>> caminosAlcanzablesDesde(
+            Casilla origen, Unidad unidad, int alcance) {
+
+        Map<Casilla, List<Direccion>> caminos = new LinkedHashMap<>();
         Queue<Casilla> pendientes = new ArrayDeque<>();
-        Map<Casilla, Integer> distancias = new HashMap<>();
 
+        caminos.put(origen, List.of());
         pendientes.add(origen);
-        distancias.put(origen, 0);
 
         while (!pendientes.isEmpty()) {
             Casilla actual = pendientes.remove();
-            int pasos = distancias.get(actual);
+            List<Direccion> camino = caminos.get(actual);
 
-            if (pasos >= alcance) {
+            if (camino.size() >= alcance) {
                 continue;
             }
 
             for (Direccion direccion : Direccion.values()) {
                 Celda vecina = actual.vecinaAl(direccion);
+
                 if (!(vecina instanceof Casilla)) {
                     continue;
                 }
+
                 Casilla siguiente = (Casilla) vecina;
 
-                if (!(siguiente.puedeSerOcupadaPor(unidad)) || distancias.containsKey(siguiente)) {
+                if (caminos.containsKey(siguiente) ||
+                        !siguiente.puedeSerOcupadaPor(unidad)) {
                     continue;
                 }
-                distancias.put(siguiente, pasos + 1);
+
+                List<Direccion> nuevoCamino = new ArrayList<>(camino);
+                nuevoCamino.add(direccion);
+
+                caminos.put(siguiente, nuevoCamino);
                 pendientes.add(siguiente);
-                alcanzables.add(siguiente);
             }
         }
 
-        return alcanzables;
+        caminos.remove(origen);
+
+        return caminos;
     }
 
+    public Optional<List<Direccion>> caminoHasta(
+            Casilla origen, Casilla destino) {
+
+        if (!origen.estaOcupada()) {
+            return Optional.empty();
+        }
+
+        Unidad unidad = origen.getUnidad();
+
+        return Optional.ofNullable(
+                caminosAlcanzablesDesde(
+                        origen, unidad, unidad.guardarPasos()
+                ).get(destino)
+        );
+    }
 
     public Casilla getCasillaInicial() {
         return this.casillas.get(0);
@@ -145,6 +178,22 @@ public class Tablero {
         return Integer.MAX_VALUE;
     }
 
+    public void registrarVek(Vek vek) {
+        if(!this.veksRegistrados.contains(vek)) {
+            this.veksRegistrados.add(vek);
+        }
+    }
+
+    public int cantidadDeVeksEliminados() {
+        int cantidad = 0;
+        for (Vek vek : this.veksRegistrados) {
+            if(vek.getVidaActual() == 0){
+                cantidad++;
+            }
+        }
+        return cantidad;
+    }
+
     public List<Vek> obtenerVeks() {
         List<Vek> veks = new ArrayList<>();
 
@@ -158,5 +207,22 @@ public class Tablero {
 
     public int cantidadDeEdificios() {
         return obtenerCasillasConEdificios().size();
+    }
+
+    public List<Casilla> objetivosValidosDe(Mech mech){
+        List<Casilla> objetivosValidos = new ArrayList<>();
+
+        Optional<Casilla> origen = this.buscarCasillaDe(mech);
+
+        if(origen.isEmpty()){
+            return objetivosValidos;
+        }
+
+        for(Casilla destino : this.casillas){
+            if(mech.esObbjetivoValido(origen.get(), destino)){
+                objetivosValidos.add(destino);
+            }
+        }
+        return objetivosValidos;
     }
 }

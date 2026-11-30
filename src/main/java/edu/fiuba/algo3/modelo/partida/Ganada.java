@@ -12,5 +12,9 @@ public class Ganada implements EstadoPartida {
         return false;
     }
 
+    @Override
+    public boolean fueGanada() {
+        return true;
+    }
 
 }

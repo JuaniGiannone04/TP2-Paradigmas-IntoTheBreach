@@ -3,8 +3,10 @@ package edu.fiuba.algo3.entrega_2;
 import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
+import edu.fiuba.algo3.modelo.partida.EnCurso;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
+import edu.fiuba.algo3.modelo.turno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
@@ -26,7 +28,9 @@ public class JuegoTest {
         Mech mech = new Mech(arma,3);
 
         casillaConMech.colocarUnidad(mech);
-        Juego juego = new Juego(new Tablero(List.of(casillaConMech)), new RedElectrica(5));
+        Tablero tablero = new Tablero(List.of(casillaConMech));
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
 
         for (int i = 0; i < 5; i++) {
             juego.avanzarTurno();
@@ -39,7 +43,9 @@ public class JuegoTest {
     public void test02PartidaNoAvanzaSiTieneRedDeEnergiaCero() {
         RedElectrica redElectrica = new RedElectrica(5);
         List<Casilla> casillas = new ArrayList<>();
-        Juego juego = new Juego(new Tablero(casillas), redElectrica);
+        Tablero tablero = new Tablero(casillas);
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, redElectrica, turno, new EnCurso());
 
 
         for (int i = 0; i < 5; i++) {
@@ -69,7 +75,8 @@ public class JuegoTest {
         casillaMech2.colocarUnidad(mech2);
 
         Tablero tablero = new Tablero(List.of(casillaMech1, casillaMech2, casillaEdificio));
-        Juego juego = new Juego(tablero, redElectrica);
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, redElectrica, turno, new EnCurso());
 
         juego.avanzarTurno();
         assertEquals(2, tablero.cantidadDeMechs());
@@ -89,6 +96,26 @@ public class JuegoTest {
         assertEquals(0, tablero.cantidadDeMechs());
         assertThrows(IllegalStateException.class, () -> juego.avanzarTurno());
     }
+
+    @Test
+    public void test04JuegoPermiteAvanzarIndividualmenteLasFases() {
+        Casilla casilla = new Casilla(new Suelo());
+        casilla.colocarUnidad(new Mech(mock(Arma.class), 3));
+
+        Tablero tablero = new Tablero(List.of(casilla));
+        Turno turno = new Turno(tablero);
+
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
+
+        assertTrue(juego.faseActual() instanceof FaseVek);
+        assertTrue(juego.avanzarFase() instanceof FaseJugador);
+        assertTrue(juego.avanzarFase() instanceof FaseResolucion);
+        assertTrue(juego.avanzarFase() instanceof FaseEmergencia);
+        assertTrue(juego.avanzarFase() instanceof FaseVek);
+
+        assertEquals(2, juego.numeroTurno());
+    }
+
 
 
 

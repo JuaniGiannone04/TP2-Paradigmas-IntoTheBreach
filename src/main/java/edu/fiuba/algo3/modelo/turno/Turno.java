@@ -3,33 +3,49 @@ package edu.fiuba.algo3.modelo.turno;
 
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 
+import java.util.List;
 import java.util.Optional;
 
 public class Turno {
 
     private int numero = 1;
-    private Fase faseActual;
+    private int indiceFase = 0;
     private int ultimoTurnoCompletado = 0;
+
+    private List<Fase> fases;
     private Optional<Tablero> tablero;
 
-// se le puede inyectar una fase al turno
-    public Turno() {
-        this.faseActual = new FaseVek();
-        this.tablero = Optional.empty();
+    public Turno(){
+        this(Optional.empty(), new GeneradorDeFases().generarFases());
     }
 
     public Turno(Tablero tablero) {
-       this.tablero = Optional.of(tablero);
-       this.faseActual = new FaseVek();
+        this(tablero, new GeneradorDeFases().generarFases());
+    }
+
+    public Turno(Tablero tablero,List<Fase> fases){
+        this(Optional.of(tablero), fases);
+    }
+
+    private Turno(Optional<Tablero> tablero, List<Fase> fases){
+        this.tablero = tablero;
+        this.fases = fases;
+    }
+
+    public Fase faseActual() {
+        return fases.get(indiceFase);
     }
 
     public Fase avanzarFase() {
-        faseActual = faseActual.ejecutar(this);
-        return faseActual;
-    }
+        faseActual().ejecutar(this);
 
-    public int ultimoTurnoCompletado() {
-        return ultimoTurnoCompletado;
+        indiceFase++;
+
+        if(indiceFase >= fases.size()){
+            terminarTurno();
+        }
+
+        return faseActual();
     }
 
     public void avanzarTurno() {
@@ -39,25 +55,26 @@ public class Turno {
         }
     }
 
+    public int ultimoTurnoCompletado() {
+        return ultimoTurnoCompletado;
+    }
+
     public int obtenerNumero() {
         return numero;
     }
 
     void terminarTurno() {
+        for(Fase fase : fases){
+            fase.reiniciar();
+        }
+
         ultimoTurnoCompletado = numero;
         numero++;
-    }
-
-
-    public Fase faseActual() {
-        return faseActual;
+        indiceFase = 0;
     }
 
     public Optional<Tablero> tablero() {
         return tablero;
     }
-
-
-
 
 }
