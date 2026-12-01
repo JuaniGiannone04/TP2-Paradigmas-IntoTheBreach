@@ -30,6 +30,11 @@ public class ControladorCasilla implements VisitanteTerreno {
     public void quitarResaltado() {
         this.vista.quitarResaltado();
     }
+
+    public void quitarResaltadoAtaque() {
+        this.vista.quitarResaltadoAtaque();
+    }
+
     public void actualizar() {
         this.casilla.aceptarVisitanteTerreno(this);
     }

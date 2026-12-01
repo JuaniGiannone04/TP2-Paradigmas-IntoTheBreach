@@ -11,6 +11,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -38,15 +39,22 @@ public class App extends Application {
                         "-fx-font-weight: bold;" +
                         "-fx-background-radius: 6;");
 
+        ToggleButton botonAtacar = new ToggleButton("Atacar");
+
+
+
         VistaMensaje mensaje = new VistaMensaje();
         new ControladorDeMovimiento(
                 vistaTablero,
                 juego.getTablero(),
                 vistaPartida,
                 botonDeshacer,
-                mensaje
+                mensaje,
+                botonAtacar,
+                controladorTablero
+
         );
-        VBox raiz = new VBox(10, vistaRed, vistaEdificios, vistaTablero, mensaje, botonDeshacer);
+        VBox raiz = new VBox(10, vistaRed, vistaEdificios, vistaTablero, mensaje, botonDeshacer, botonAtacar);
         raiz.setPadding(new Insets(15, 20, 15, 20));
         raiz.setAlignment(Pos.CENTER);
 

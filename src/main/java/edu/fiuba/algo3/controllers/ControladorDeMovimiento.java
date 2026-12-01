@@ -7,6 +7,7 @@ import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.vistas.*;
 import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 
 import java.util.HashMap;
@@ -23,23 +24,31 @@ public class ControladorDeMovimiento {
     private final VistaMensaje mensaje;
     private final Tablero tablero;
     private final VistaPartida vistaPartida;
+    private final ToggleButton botonAtacar;
+    private final ControladorTablero controladorTablero;
 
     private VistaCasilla origen;
     private VistaMech mechSeleccionado;
 
     public ControladorDeMovimiento(VistaTablero vistaTablero, Tablero tablero,
                                    VistaPartida vistaPartida,
-                                   Button botonDeshacer, VistaMensaje mensaje) {
+                                   Button botonDeshacer, VistaMensaje mensaje, ToggleButton botonAtacar,ControladorTablero controladorTablero) {
         this.vistaPartida = vistaPartida;
         this.faseJugador = vistaPartida.getFaseJugador();
         this.mensaje = mensaje;
         this.botonDeshacer = botonDeshacer;
-        this.botonDeshacer.setVisible(false);
-        this.botonDeshacer.setOnAction(e -> deshacer());
+        this.botonAtacar = botonAtacar;
+        this.controladorTablero = controladorTablero;
         this.tablero = tablero;
 
+        this.botonDeshacer.setVisible(false);
+        this.botonDeshacer.setOnAction(e -> deshacer());
+
+        this.botonAtacar.setDisable(true);
+        this.botonAtacar.setOnAction(e -> mostrarOpciones());
 
         List<Casilla> casillas = tablero.obtenerCasillas();
+
         for (int indice = 0; indice < casillas.size(); indice++) {
             Casilla casilla = casillas.get(indice);
             VistaCasilla vista = vistaTablero.obtenerVistaEn(indice % DIMENSION, indice / DIMENSION);
@@ -50,6 +59,11 @@ public class ControladorDeMovimiento {
 
     private void alClickear(VistaCasilla vista) {
         VistaUnidad unidad = vista.getVistaUnidad();
+
+        if(mechSeleccionado != null && botonAtacar.isSelected()) {
+            atacar(vista);
+            return;
+        }
 
         if (unidad == null) {
             if (origen != null) {
@@ -66,10 +80,13 @@ public class ControladorDeMovimiento {
         origen = vista;
         mechSeleccionado = mech;
 
-        origen.resaltarSeleccion();
         mech.seleccionar();
 
+        botonAtacar.setDisable(false);
+
         botonDeshacer.setVisible(faseJugador.puedeDeshacerMovimiento(mech.getMech()));
+
+        mostrarOpciones();
     }
 
     private void mover(VistaCasilla destino) {
@@ -85,8 +102,7 @@ public class ControladorDeMovimiento {
             mensaje.mostrar(error.getMessage());
             return;
         }
-        vistaPartida.actualizarUnidades();
-        deseleccionar();
+        actualizarDespuesDeAccion();
     }
 
     private void deshacer() {
@@ -109,11 +125,83 @@ public class ControladorDeMovimiento {
         if (mechSeleccionado != null) {
             mechSeleccionado.deseleccionar();
         }
-        if (origen != null) {
-            origen.quitarResaltado();
-        }
+
+        limpiarResaltados();
+
         origen = null;
         mechSeleccionado = null;
+
         botonDeshacer.setVisible(false);
+        botonAtacar.setSelected(false);
+        botonAtacar.setDisable(true);
+    }
+
+    public void mostrarOpciones() {
+        limpiarResaltados();
+
+        if(mechSeleccionado == null){
+            return;
+        }
+
+        origen.resaltarSeleccion();
+
+        Mech mech = mechSeleccionado.getMech();
+        Casilla casillaOrigen = casillaPorVista.get(origen);
+
+        if(botonAtacar.isSelected()){
+            List<Casilla> objetivos = tablero.objetivosValidosDe(mech);
+
+            for(VistaCasilla vista : casillaPorVista.keySet()){
+                if(objetivos.contains(casillaPorVista.get(vista))){
+                    vista.resaltarObjetivo();
+                }
+            }
+
+        }
+        else if(faseJugador.puedeMover(mech)){
+            List<Casilla> alcanzables = tablero.casillasAlcanzablesDesde(casillaOrigen, mech, mech.guardarPasos());
+
+            for(VistaCasilla vista : casillaPorVista.keySet()){
+                if(alcanzables.contains(casillaPorVista.get(vista))){
+                    vista.resaltarMovimiento();
+                }
+            }
+        }
+    }
+
+    public void limpiarResaltados() {
+        for(VistaCasilla vista : casillaPorVista.keySet()) {
+            vista.quitarResaltado();
+        }
+    }
+
+    public void atacar(VistaCasilla destino) {
+        Mech mech = mechSeleccionado.getMech();
+
+        Casilla casillaOrigen = casillaPorVista.get(origen);
+        Casilla casillaDestino = casillaPorVista.get(destino);
+
+        if(!tablero.objetivosValidosDe(mech).contains(casillaOrigen)){
+            mensaje.mostrar("El objetivo no es valido");
+        }
+
+        try {
+            faseJugador.atacarConMech(mech, casillaOrigen, casillaDestino);
+
+        } catch  (RuntimeException error) {
+            mensaje.mostrar(error.getMessage());
+            return;
+        }
+        actualizarDespuesDeAccion();
+    }
+
+    public void actualizarDespuesDeAccion() {
+        deshacer();
+
+        vistaPartida.actualizarUnidades();
+
+        controladorTablero.actualizar();
+
+        controladorTablero.mostrarAtaquesAnunciados(faseJugador.obtenerAtaquesAnunciados());
     }
 }

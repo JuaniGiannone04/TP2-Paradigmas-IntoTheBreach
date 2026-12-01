@@ -95,6 +95,13 @@ public class VistaCasilla extends StackPane {
         this.resaltado.setStroke(Color.LIMEGREEN);
         this.resaltado.setVisible(true);
     }
+
+    public void resaltarObjetivo(){
+        this.resaltado.setFill(Color.rgb(168, 85, 247, 0.25));
+        this.resaltado.setStroke(Color.PURPLE);
+        this.resaltado.setVisible(true);
+    }
+
     public void resaltarSeleccion() {
         this.resaltado.setFill(Color.rgb(255, 215, 0, 0.35));
         this.resaltado.setStroke(Color.GOLD);
@@ -102,6 +109,10 @@ public class VistaCasilla extends StackPane {
     }
     public void quitarResaltado() {
         this.resaltado.setVisible(false);
+    }
+
+    public void quitarResaltadoAtaque() {
+        this.resaltadoAtaque.setVisible(false);
     }
 
     public void ponerUnidad(VistaUnidad unidad) {

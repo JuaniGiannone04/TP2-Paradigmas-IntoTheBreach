@@ -20,9 +20,6 @@ public class ControladorTablero {
         this.vistaTablero = vistaTablero;
         this.controladoresPorCasilla = controladoresPorCasilla;
 
-        for (ControladorCasilla controlador : this.controladoresPorCasilla.values()) {
-            controlador.conectarCon(this);
-        }
     }
 
     public void alHacerClickEn(Casilla casilla) {
@@ -63,6 +60,10 @@ public class ControladorTablero {
         return this.vistaTablero;
     }
     public void mostrarAtaquesAnunciados(List<AtaqueAnunciado> ataques) {
+        for (ControladorCasilla controlador : controladoresPorCasilla.values()) {
+            controlador.quitarResaltadoAtaque();
+        }
+
         for (AtaqueAnunciado ataque : ataques) {
             Celda objetivo = ataque.getCeldaObjetivo();
             ControladorCasilla controlador = this.controladoresPorCasilla.get(objetivo);
