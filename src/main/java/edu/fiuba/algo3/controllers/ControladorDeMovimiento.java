@@ -117,8 +117,7 @@ public class ControladorDeMovimiento {
             return;
         }
 
-        deseleccionar();
-        vistaPartida.actualizarUnidades();
+        actualizarDespuesDeAccion();
     }
 
     private void deseleccionar() {
@@ -181,8 +180,9 @@ public class ControladorDeMovimiento {
         Casilla casillaOrigen = casillaPorVista.get(origen);
         Casilla casillaDestino = casillaPorVista.get(destino);
 
-        if(!tablero.objetivosValidosDe(mech).contains(casillaOrigen)){
+        if(!tablero.objetivosValidosDe(mech).contains(casillaDestino)){
             mensaje.mostrar("El objetivo no es valido");
+            return;
         }
 
         try {
@@ -196,7 +196,7 @@ public class ControladorDeMovimiento {
     }
 
     public void actualizarDespuesDeAccion() {
-        deshacer();
+        deseleccionar();
 
         vistaPartida.actualizarUnidades();
 
