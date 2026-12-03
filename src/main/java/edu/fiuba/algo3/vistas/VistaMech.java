@@ -2,15 +2,12 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import javafx.geometry.Pos;
 import javafx.scene.Cursor;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 
 public class VistaMech extends VistaUnidad {
     private Mech mech;
-    private VistaCasilla casillaActual;
     private final Polygon indicadorSeleccion;
 
     @Override
@@ -22,7 +19,7 @@ public class VistaMech extends VistaUnidad {
     }
 
     public VistaMech(TipoDeMech tipo, Mech mech) {
-        super(tipo.ruta(), tipo.ancho());
+        super(tipo.ruta(), tipo.ancho(), tipo.rx(), tipo.ry(), tipo.rw(), tipo.rh());
         this.setCursor(Cursor.HAND);
         this.mech = mech;
 
@@ -36,17 +33,10 @@ public class VistaMech extends VistaUnidad {
         this.indicadorSeleccion.setStrokeWidth(1.0);
         this.indicadorSeleccion.setMouseTransparent(true);
         this.indicadorSeleccion.setVisible(false);
-        this.indicadorSeleccion.setTranslateY(-10);
+        this.indicadorSeleccion.managedProperty().bind(this.indicadorSeleccion.visibleProperty());
 
-        StackPane.setAlignment(this.indicadorSeleccion, Pos.TOP_CENTER);
-        this.getChildren().add(this.indicadorSeleccion);
+        this.getChildren().add(0, this.indicadorSeleccion);
         actualizarEstado();
-    }
-
-    @Override
-    public void ubicarEn(VistaTablero tablero, int columna, int fila) {
-        super.ubicarEn(tablero, columna, fila);
-        this.casillaActual = tablero.obtenerVistaEn(columna, fila);
     }
 
     public void seleccionar() {

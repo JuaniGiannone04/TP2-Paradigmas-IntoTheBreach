@@ -14,23 +14,6 @@ public class ControladorCasilla implements VisitanteTerreno {
         this.actualizar();
     }
 
-    public void conectarCon(ControladorTablero controladorTablero) {
-        this.vista.setOnMouseClicked(evento -> controladorTablero.alHacerClickEn(this.casilla));
-    }
-
-
-    public void resaltarMovimiento() {
-        this.vista.resaltarMovimiento();
-    }
-
-    public void resaltarSeleccion() {
-        this.vista.resaltarSeleccion();
-    }
-
-    public void quitarResaltado() {
-        this.vista.quitarResaltado();
-    }
-
     public void quitarResaltadoAtaque() {
         this.vista.quitarResaltadoAtaque();
     }
@@ -52,9 +35,6 @@ public class ControladorCasilla implements VisitanteTerreno {
     @Override
     public void visitarEdificio() {
         this.vista.mostrarEdificio();
-    }
-    public void resaltarAtaque() {
-        this.vista.resaltarAtaque();
     }
 
     public void resaltarAtaque(int orden) {

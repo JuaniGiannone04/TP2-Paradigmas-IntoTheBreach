@@ -15,11 +15,6 @@ public class Luciernaga extends Vek {
     }
 
     @Override
-    public void aplicarEfectoAgua() {
-        this.recibirDanio(this.getVidaActual());
-    }
-
-    @Override
     public Celda celdaAtacada(Direccion direccion) {
         if (this.getCasillaActual() == null || direccion == null) {
             return null;
@@ -28,8 +23,8 @@ public class Luciernaga extends Vek {
     }
 
     @Override
-    public <T> T aceptar(VisitanteVek<T> visitante) {
-        return visitante.visitarLuciernaga(this);
+    public void aceptar(VisitanteVek visitante) {
+        visitante.visitarLuciernaga(this);
     }
 
 }

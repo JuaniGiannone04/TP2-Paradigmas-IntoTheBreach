@@ -6,24 +6,28 @@ import edu.fiuba.algo3.modelo.unidad.Saltador;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VisitanteVek;
 
-public class FabricaVistaVek implements VisitanteVek<VistaVek> {
+public class FabricaVistaVek implements VisitanteVek {
+
+    private VistaVek vistaCreada;
 
     public VistaVek crear(Vek vek) {
-        return vek.aceptar(this);
+        this.vistaCreada = null;
+        vek.aceptar(this);
+        return this.vistaCreada;
     }
 
     @Override
-    public VistaVek visitarSaltador(Saltador saltador) {
-        return new VistaVek(TipoDeVek.SALTADOR, saltador);
+    public void visitarSaltador(Saltador saltador) {
+        this.vistaCreada = new VistaVek(TipoDeVek.SALTADOR, saltador);
     }
 
     @Override
-    public VistaVek visitarLuciernaga(Luciernaga luciernaga) {
-        return new VistaVek(TipoDeVek.LUCIERNAGA, luciernaga);
+    public void visitarLuciernaga(Luciernaga luciernaga) {
+        this.vistaCreada = new VistaVek(TipoDeVek.LUCIERNAGA, luciernaga);
     }
 
     @Override
-    public VistaVek visitarAvispon(Avispon avispon) {
-        return new VistaVek(TipoDeVek.AVISPON, avispon);
+    public void visitarAvispon(Avispon avispon) {
+        this.vistaCreada = new VistaVek(TipoDeVek.AVISPON, avispon);
     }
 }

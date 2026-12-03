@@ -254,7 +254,9 @@ public class Casilla implements Celda {
         }
 
         Direccion siguienteDireccion = camino.get(pasoActual + 1);
-        return this.vecinaAl(siguienteDireccion).avanzarMovimiento(unidad, camino, pasoActual + 1);
+        Casilla destino = this.vecinaAl(siguienteDireccion).avanzarMovimiento(unidad, camino, pasoActual + 1);
+        this.terreno.aplicarEfectoAlAtravesar(unidad);
+        return destino;
     }
 
     public boolean puedeSerAtravesadaPor(Unidad unidad) {

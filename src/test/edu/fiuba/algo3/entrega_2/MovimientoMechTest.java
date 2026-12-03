@@ -419,4 +419,19 @@ public class MovimientoMechTest {
 
         assertDoesNotThrow(() -> mech.atacar(suelo2, agua));
     }
+
+    @Test
+    public void test27FallarMovimientoDespuesDeAtravesarAcidoNoContaminaAlMech() {
+        Casilla origen = new Casilla(new Suelo());
+        Casilla acido = new Casilla(new Acido());
+        Casilla montana = new Casilla(new Montana());
+        conectarHorizontal(origen, acido);
+        conectarHorizontal(acido, montana);
+        Mech mech = new Mech(new Punio(), 3, 3);
+        origen.colocarUnidad(mech);
+
+        assertThrows(IllegalStateException.class, () ->
+                origen.moverUnidadPor(List.of(Direccion.ESTE, Direccion.ESTE)));
+        assertFalse(mech.estaContaminado());
+    }
 }

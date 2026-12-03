@@ -13,13 +13,17 @@ public class Avispon extends Vek {
     }
 
     @Override
+    public void aplicarEfectoAgua() {
+    }
+
+    @Override
     public void aplicarEfectoAcido() {
 
     }
 
     @Override
-    public <T> T aceptar(VisitanteVek<T> visitante) {
-        return visitante.visitarAvispon(this);
+    public void aceptar(VisitanteVek visitante) {
+        visitante.visitarAvispon(this);
     }
 }
 

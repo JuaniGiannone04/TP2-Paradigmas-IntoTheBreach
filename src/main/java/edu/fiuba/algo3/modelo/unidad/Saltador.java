@@ -13,13 +13,8 @@ public class Saltador extends Vek {
     }
 
     @Override
-    public void aplicarEfectoAgua() {
-        this.recibirDanio(this.getVidaActual());
-    }
-
-    @Override
-    public <T> T aceptar(VisitanteVek<T> visitante) {
-        return visitante.visitarSaltador(this);
+    public void aceptar(VisitanteVek visitante) {
+        visitante.visitarSaltador(this);
     }
 
 }

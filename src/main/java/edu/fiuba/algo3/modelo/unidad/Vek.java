@@ -12,7 +12,6 @@ public abstract class Vek implements Unidad {
     private int vidaActual;
     private Casilla casillaActual;
     private EstadoSalud estadoSalud ;
-    private EstadoAccion estado ;
     private int movimientoMaximo;
     private final Arma arma;
     private final EstrategiaMovimiento estrategiaMovimiento;
@@ -23,7 +22,6 @@ public abstract class Vek implements Unidad {
         this.vidaMaxima = vidaInicial;
         this.vidaActual = vidaInicial;
         this.estadoSalud = estadoSalud;
-        this.estado = EstadoAccion.DISPONIBLE;
         this.movimientoMaximo = movimientoMaximo;
         this.arma = arma;
         this.estrategiaMovimiento = estrategiaMovimiento;
@@ -48,8 +46,13 @@ public abstract class Vek implements Unidad {
         this.vidaActual = Math.max(0, this.vidaActual - danioFinal);
     }
 
+    protected void morir() {
+        this.vidaActual = 0;
+    }
+
     @Override
     public void aplicarEfectoAgua() {
+        this.morir();
     }
 
     @Override
@@ -126,7 +129,7 @@ public abstract class Vek implements Unidad {
         return this.arma.esObjetivoValido(origen, objetivo);
     }
 
-    public abstract <T> T aceptar(VisitanteVek<T> visitante);
+    public abstract void aceptar(VisitanteVek visitante);
 
 
 }

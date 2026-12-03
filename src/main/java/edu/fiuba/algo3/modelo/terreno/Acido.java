@@ -24,6 +24,11 @@ public class Acido implements Terreno {
     }
 
     @Override
+    public void aplicarEfectoAlAtravesar(Unidad unidad) {
+        unidad.aplicarEfectoAcido();
+    }
+
+    @Override
     public Terreno recibirDanio(int danio) {
         return this;
     }

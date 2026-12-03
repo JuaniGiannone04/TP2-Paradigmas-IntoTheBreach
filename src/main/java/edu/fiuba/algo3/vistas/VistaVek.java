@@ -20,7 +20,7 @@ public class VistaVek extends VistaUnidad {
     }
 
     public VistaVek(TipoDeVek tipo, Vek vek) {
-        super(tipo.ruta(), tipo.ancho());
+        super(tipo.ruta(), tipo.ancho(), tipo.rx(), tipo.ry(), tipo.rw(), tipo.rh());
         this.vek = vek;
         if (tipo.seAnimaEnReposo()) {
             animarEnReposo();
@@ -30,7 +30,7 @@ public class VistaVek extends VistaUnidad {
 
     private void animarEnReposo() {
         TranslateTransition balanceo = new TranslateTransition(Duration.millis(700), imagen);
-        balanceo.setByY(-4);
+        balanceo.setByY(-3);
         balanceo.setAutoReverse(true);
         balanceo.setCycleCount(Animation.INDEFINITE);
         balanceo.play();

@@ -419,10 +419,9 @@ public class TurnoTest {
         Vek vek = new Saltador();
         origen.colocarUnidad(vek);
 
-        Turno turno = new Turno();
-        FaseVek faseVek = (FaseVek) turno.faseActual();
-
-        faseVek.moverVek(origen);
+        Tablero tablero = new Tablero(List.of(origen, intermedia, edificio));
+        Turno turno = new Turno(tablero);
+        turno.avanzarFase();
 
         assertSame(vek, intermedia.getUnidad());
     }

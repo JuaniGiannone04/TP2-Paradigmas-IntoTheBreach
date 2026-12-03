@@ -112,8 +112,8 @@ public class VistaCasilla extends StackPane {
                 "-fx-border-radius: 8;");
         this.etiquetaOrdenAtaque.setMouseTransparent(true);
         this.etiquetaOrdenAtaque.setVisible(false);
-        this.etiquetaOrdenAtaque.setTranslateY(6);
-        StackPane.setAlignment(this.etiquetaOrdenAtaque, Pos.TOP_CENTER);
+        this.etiquetaOrdenAtaque.setTranslateY(2);
+        StackPane.setAlignment(this.etiquetaOrdenAtaque, Pos.BOTTOM_CENTER);
 
         this.etiquetaEmergencia = new Label("⚠ VEK");
         this.etiquetaEmergencia.setStyle(
@@ -171,10 +171,6 @@ public class VistaCasilla extends StackPane {
         this.imagenTerreno.setFitHeight(alto);
         this.imagenTerreno.setTranslateY(translateY);
         this.imagenEstructura.setVisible(false);
-    }
-
-    public void resaltarAtaque() {
-        this.resaltadoAtaque.setVisible(true);
     }
 
     public void resaltarAtaque(int orden) {

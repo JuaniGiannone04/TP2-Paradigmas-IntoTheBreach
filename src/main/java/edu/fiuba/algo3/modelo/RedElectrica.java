@@ -16,10 +16,6 @@ public class RedElectrica {
         return this.energia;
     }
 
-    public boolean estaDestruida() {
-        return this.energia == 0;
-    }
-
     public int getEnergiaMaxima() {
         return ENERGIA_MAXIMA;
     }
