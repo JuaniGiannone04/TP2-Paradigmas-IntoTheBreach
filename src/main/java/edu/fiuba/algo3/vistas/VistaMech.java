@@ -12,6 +12,7 @@ public class VistaMech extends VistaUnidad {
     private Mech mech;
     private VistaCasilla casillaActual;
     private final Polygon indicadorSeleccion;
+    private final ReproductorSonido sonidoInicializando;
 
     @Override
     public boolean esSeleccionable() { return true; }
@@ -37,6 +38,8 @@ public class VistaMech extends VistaUnidad {
         this.indicadorSeleccion.setMouseTransparent(true);
         this.indicadorSeleccion.setVisible(false);
         this.indicadorSeleccion.setTranslateY(-10);
+        this.sonidoInicializando = new ReproductorSonido("/sonidos/mech/Initializing.wav");
+        this.sonidoInicializando.vincularClickEnEscena(this);
 
         StackPane.setAlignment(this.indicadorSeleccion, Pos.TOP_CENTER);
         this.getChildren().add(this.indicadorSeleccion);
