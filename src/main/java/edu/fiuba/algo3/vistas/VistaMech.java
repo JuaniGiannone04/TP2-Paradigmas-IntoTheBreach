@@ -9,6 +9,7 @@ import javafx.scene.shape.Polygon;
 public class VistaMech extends VistaUnidad {
     private Mech mech;
     private final Polygon indicadorSeleccion;
+    private final ReproductorSonido sonidoInicializando;
 
     @Override
     public boolean esSeleccionable() { return true; }
@@ -33,6 +34,9 @@ public class VistaMech extends VistaUnidad {
         this.indicadorSeleccion.setStrokeWidth(1.0);
         this.indicadorSeleccion.setMouseTransparent(true);
         this.indicadorSeleccion.setVisible(false);
+        this.indicadorSeleccion.setTranslateY(-10);
+        this.sonidoInicializando = new ReproductorSonido("/sonidos/mech/Initializing.wav");
+        this.sonidoInicializando.vincularClickEnEscena(this);
         this.indicadorSeleccion.managedProperty().bind(this.indicadorSeleccion.visibleProperty());
 
         this.getChildren().add(0, this.indicadorSeleccion);

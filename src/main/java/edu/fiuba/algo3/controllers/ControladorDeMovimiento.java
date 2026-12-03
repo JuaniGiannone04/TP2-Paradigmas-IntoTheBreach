@@ -27,6 +27,8 @@ public class ControladorDeMovimiento {
     private final VistaPartida vistaPartida;
     private final ToggleButton botonAtacar;
     private final ControladorTablero controladorTablero;
+    private ReproductorSonido sonidoMovimiento;
+    private ReproductorSonido sonidoDeshacerMovimiento;
 
     private VistaCasilla origen;
     private VistaMech mechSeleccionado;
@@ -47,6 +49,9 @@ public class ControladorDeMovimiento {
 
         this.botonAtacar.setDisable(true);
         this.botonAtacar.setOnAction(e -> mostrarOpciones());
+        this.sonidoMovimiento = new ReproductorSonido("/sonidos/mech/pasoMech.wav");
+        this.sonidoDeshacerMovimiento = new ReproductorSonido("/sonidos/mech/deshacerMovimiento.wav");
+
 
         List<Casilla> casillas = tablero.obtenerCasillas();
 
@@ -103,6 +108,7 @@ public class ControladorDeMovimiento {
             List<Direccion> camino = tablero.caminoHasta(casillaOrigen, casillaDestino).orElseThrow(
                     () -> new IllegalArgumentException("La casilla destino no es alcanzable"));
             faseJugador.moverMech(mech, casillaOrigen, camino);
+            sonidoMovimiento.reproducir();
         } catch (RuntimeException error) {
             mensaje.mostrar(error.getMessage());
             return;
@@ -117,6 +123,8 @@ public class ControladorDeMovimiento {
 
         try {
             faseJugador.deshacerMovimiento(mechSeleccionado.getMech());
+            sonidoDeshacerMovimiento.reproducir();
+
         } catch (RuntimeException error) {
             mensaje.mostrar(error.getMessage());
             return;

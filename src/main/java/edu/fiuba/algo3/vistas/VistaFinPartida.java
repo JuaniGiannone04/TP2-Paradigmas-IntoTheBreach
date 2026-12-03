@@ -15,6 +15,8 @@ public class VistaFinPartida extends StackPane {
     private final Label subtitulo;
     private final Label etiquetaVeksEliminados;
     private final Label etiquetaRedElectrica;
+    private ReproductorSonido sonidoVictoria;
+    private ReproductorSonido sonidoDerrota;
 
     public VistaFinPartida() {
         this.setVisible(false);
@@ -54,6 +56,10 @@ public class VistaFinPartida extends StackPane {
                 "-fx-background-radius: 12;");
 
         this.getChildren().add(tarjeta);
+
+        this.sonidoVictoria = new ReproductorSonido("/sonidos/partidaGanada.wav");
+        this.sonidoDerrota = new ReproductorSonido("/sonidos/partidaPerdida.wav");
+
     }
 
     public void actualizar(Juego juego) {
@@ -66,10 +72,12 @@ public class VistaFinPartida extends StackPane {
             titulo.setText("¡VICTORIA!");
             titulo.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #4ade80;");
             subtitulo.setText("La ciudad sobrevivió los 5 turnos de la misión.");
+            sonidoVictoria.reproducir();
         } else {
             titulo.setText("DERROTA");
             titulo.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f87171;");
             subtitulo.setText("La misión fracasó antes de completar los 5 turnos.");
+            sonidoDerrota.reproducir();
         }
 
         etiquetaVeksEliminados.setText("Veks eliminados: " + juego.cantidadVeksEliminados());
