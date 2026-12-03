@@ -705,4 +705,35 @@ public class TurnoTest {
         assertEquals(3, mech.guardarPasos());
     }
 
+    @Test
+    public void test33MechNoPuedeAtacarDesdeUnaCasillaQueNoOcupa() {
+        Casilla origenReal = new Casilla(new Suelo());
+        Casilla objetivo = new Casilla(new Suelo());
+        Casilla origenFalso = new Casilla(new Suelo());
+
+        origenReal.conectarVecina(Direccion.ESTE, objetivo);
+        objetivo.conectarVecina(Direccion.OESTE, origenReal);
+
+        objetivo.conectarVecina(Direccion.ESTE, origenFalso);
+        origenFalso.conectarVecina(Direccion.OESTE, objetivo);
+
+        Mech mech = new Mech(new Punio(), 3);
+        Saltador vek = new Saltador();
+
+        origenReal.colocarUnidad(mech);
+        objetivo.colocarUnidad(vek);
+
+        Turno turno = new Turno();
+        FaseJugador faseJugador = (FaseJugador) turno.avanzarFase();
+
+        assertThrows(IllegalStateException.class,
+                () -> faseJugador.atacarConMech(mech, origenFalso, objetivo));
+
+        assertEquals(2, vek.getVidaActual());
+
+        faseJugador.atacarConMech(mech, origenReal, objetivo);
+
+        assertEquals(0, vek.getVidaActual());
+    }
+
 }
