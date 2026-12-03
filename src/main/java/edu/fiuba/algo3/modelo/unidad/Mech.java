@@ -139,7 +139,7 @@ public class Mech implements Unidad {
         return this.movimientoMaximo;
     }
 
-    public boolean esObbjetivoValido(Casilla origen, Casilla destino) {
+    public boolean esObjetivoValido(Casilla origen, Casilla destino) {
         return arma.esObjetivoValido(origen, destino);
     }
 

@@ -231,7 +231,7 @@ public class Tablero {
         }
 
         for(Casilla destino : this.casillas){
-            if(mech.esObbjetivoValido(origen.get(), destino)){
+            if(mech.esObjetivoValido(origen.get(), destino)){
                 objetivosValidos.add(destino);
             }
         }
