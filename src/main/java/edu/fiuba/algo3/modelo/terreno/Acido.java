@@ -9,6 +9,11 @@ public class Acido implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return false;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return false;
     }

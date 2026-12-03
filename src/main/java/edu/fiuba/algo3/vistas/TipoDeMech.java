@@ -1,9 +1,9 @@
 package edu.fiuba.algo3.vistas;
 
 public enum TipoDeMech {
-    PUNIO("/imagenes/unidades/punio.png", 65),
-    ARTILLERIA("/imagenes/unidades/artilleria.png", 65),
-    CANION("/imagenes/unidades/canion.png", 60);
+    PUNIO("/imagenes/unidades/punio.png", 46),
+    ARTILLERIA("/imagenes/unidades/artilleria.png", 46),
+    CANION("/imagenes/unidades/canion.png", 44);
 
     private final String ruta;
     private final int ancho;

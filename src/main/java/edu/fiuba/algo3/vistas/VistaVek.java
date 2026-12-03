@@ -25,6 +25,7 @@ public class VistaVek extends VistaUnidad {
         if (tipo.seAnimaEnReposo()) {
             animarEnReposo();
         }
+        actualizarEstado();
     }
 
     private void animarEnReposo() {

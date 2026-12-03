@@ -4,16 +4,16 @@ import javafx.scene.layout.Pane;
 import java.util.List;
 
 public class VistaTablero extends Pane {
-    private static final double ANCHO_TILE = 64;
-    private static final double ALTO_TILE = 32;
-    private static final double OFFSET_X = 350; // Centra el rombo en la ventana
-    private static final double OFFSET_Y = 80;
+    private static final double ANCHO_TILE = VistaCasilla.ANCHO_TILE;
+    private static final double ALTO_TILE = VistaCasilla.ALTO_TILE;
+    private static final double OFFSET_X = 344; // Centra el rombo en la ventana
+    private static final double OFFSET_Y = 55;
 
     private final List<VistaCasilla> vistasCasilla;
 
     public VistaTablero(List<VistaCasilla> vistasCasilla) {
         this.vistasCasilla = vistasCasilla;
-        this.setPrefSize(800, 600);
+        this.setPrefSize(760, 420);
 
         for (VistaCasilla vista : vistasCasilla) {
             int fila = vista.getFila();

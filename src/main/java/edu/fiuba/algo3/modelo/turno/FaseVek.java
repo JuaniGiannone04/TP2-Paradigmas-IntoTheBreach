@@ -54,7 +54,7 @@ public class FaseVek implements Fase {
         Casilla destino = decision.getDestino();
 
         if(origen != destino){
-            origen.moverUnidadHacia(destino);
+            vek.moverse(origen, destino);
         }
 
         Direccion direccionAtaque = decision.getDireccionAtaque();

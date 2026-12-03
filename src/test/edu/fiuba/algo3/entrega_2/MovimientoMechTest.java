@@ -357,7 +357,7 @@ public class MovimientoMechTest {
         origen.colocarUnidad(mech);
 
         origen.moverUnidadPor(List.of(Direccion.ESTE, Direccion.ESTE));
-        
+
         assertTrue(mech.estaContaminado());
 
     }

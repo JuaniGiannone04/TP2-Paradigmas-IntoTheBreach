@@ -40,12 +40,13 @@ public class VistaMech extends VistaUnidad {
 
         StackPane.setAlignment(this.indicadorSeleccion, Pos.TOP_CENTER);
         this.getChildren().add(this.indicadorSeleccion);
+        actualizarEstado();
     }
 
+    @Override
     public void ubicarEn(VistaTablero tablero, int columna, int fila) {
-        VistaCasilla vistaCasilla = tablero.obtenerVistaEn(columna, fila);
-        vistaCasilla.ponerUnidad(this);
-        this.casillaActual = vistaCasilla;
+        super.ubicarEn(tablero, columna, fila);
+        this.casillaActual = tablero.obtenerVistaEn(columna, fila);
     }
 
     public void seleccionar() {

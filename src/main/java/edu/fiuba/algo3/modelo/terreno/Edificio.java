@@ -16,6 +16,11 @@ public class Edificio implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return false;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return true;
     }

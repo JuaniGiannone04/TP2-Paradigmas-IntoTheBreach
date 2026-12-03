@@ -19,9 +19,8 @@ public class Casilla implements Celda {
         this.terreno = terrenoInicial;
         this.unidad = null;
         this.vecinas = new EnumMap<>(Direccion.class);
-        BordeDelMapa borde = new BordeDelMapa();
         for (Direccion direccion : Direccion.values()) {
-            this.vecinas.put(direccion, borde);
+            this.vecinas.put(direccion, new BordeDelMapa());
         }
     }
 
@@ -243,7 +242,7 @@ public class Casilla implements Celda {
 
         boolean esUltimoPaso = (pasoActual == camino.size() - 1);
         if (esUltimoPaso) {
-            if (!this.puedeSerOcupadaPor(unidad)) {
+            if (!this.puedeTerminarMovimiento(unidad)) {
                 throw new IllegalStateException("La casilla destino está ocupada o no es transitable.");
             }
             this.colocarUnidad(unidad);
@@ -259,7 +258,15 @@ public class Casilla implements Celda {
     }
 
     public boolean puedeSerAtravesadaPor(Unidad unidad) {
-        return this.puedeSerOcupadaPor(unidad);
+        return unidad.puedeAtravesar(this);
+    }
+
+    public boolean puedeTerminarMovimiento(Unidad unidad) {
+        return unidad.puedeTerminarEn(this);
+    }
+
+    public boolean permitePermanecerA(Unidad unidad) {
+        return unidad.puedeDetenerseEn(this.terreno);
     }
     public void aceptarVisitanteTerreno(VisitanteTerreno visitante) {
         this.terreno.aceptar(visitante);

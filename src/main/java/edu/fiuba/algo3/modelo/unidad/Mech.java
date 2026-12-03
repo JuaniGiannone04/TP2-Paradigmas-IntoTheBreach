@@ -10,6 +10,8 @@ public class Mech implements Unidad {
 
     private final Arma arma;
     private final int movimientoMaximo;
+    private final EstrategiaMovimiento estrategiaMovimiento = new MovimientoTerrestre();
+    private final int vidaMaxima;
     private int pasosRestantes;
     private int vidaActual;
     private EstadoAtaque estadoAtaque;
@@ -25,6 +27,7 @@ public class Mech implements Unidad {
 
     public Mech(Arma arma, int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud, EstadoAtaque estadoAtaque) {
         this.arma = arma;
+        this.vidaMaxima = vidaInicial;
         this.vidaActual = vidaInicial;
         this.movimientoMaximo = movimientoMaximo;
         this.pasosRestantes = movimientoMaximo;
@@ -76,12 +79,32 @@ public class Mech implements Unidad {
 
     @Override
     public boolean puedeTransitar(Terreno terreno) {
-        return terreno.esTransitablePorTerrestre();
+        return this.estrategiaMovimiento.puedeTransitar(terreno);
+    }
+
+    @Override
+    public boolean puedeAtravesar(Casilla casilla) {
+        return this.estrategiaMovimiento.puedeAtravesar(casilla);
+    }
+
+    @Override
+    public boolean puedeTerminarEn(Casilla casilla) {
+        return this.estrategiaMovimiento.puedeTerminarEn(casilla);
+    }
+
+    @Override
+    public boolean puedeDetenerseEn(Terreno terreno) {
+        return this.estrategiaMovimiento.puedeDetenerseEn(terreno);
     }
 
     @Override
     public int getVidaActual() {
         return this.vidaActual;
+    }
+
+    @Override
+    public int getVidaMaxima() {
+        return this.vidaMaxima;
     }
 
     @Override

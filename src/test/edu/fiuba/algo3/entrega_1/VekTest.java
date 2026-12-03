@@ -398,4 +398,50 @@ public class VekTest {
         assertFalse(segundoMech.estaContaminado());
     }
 
+    @Test
+    public void test24VeksAceptanVisitantePolimorficamente() {
+        VisitanteVek<String> visitante = new VisitanteVek<>() {
+            @Override
+            public String visitarSaltador(Saltador saltador) {
+                return "Saltador";
+            }
+
+            @Override
+            public String visitarLuciernaga(Luciernaga luciernaga) {
+                return "Luciernaga";
+            }
+
+            @Override
+            public String visitarAvispon(Avispon avispon) {
+                return "Avispon";
+            }
+        };
+
+        assertEquals("Saltador", new Saltador().aceptar(visitante));
+        assertEquals("Luciernaga", new Luciernaga().aceptar(visitante));
+        assertEquals("Avispon", new Avispon().aceptar(visitante));
+    }
+
+    @Test
+    public void test25VeksConservanVidaMaximaAlRecibirDanio() {
+        Saltador saltador = new Saltador();
+        Luciernaga luciernaga = new Luciernaga();
+        Avispon avispon = new Avispon();
+
+        assertEquals(2, saltador.getVidaMaxima());
+        assertEquals(3, luciernaga.getVidaMaxima());
+        assertEquals(2, avispon.getVidaMaxima());
+
+        saltador.recibirDanio(1);
+        luciernaga.recibirDanio(2);
+        avispon.recibirDanio(1);
+
+        assertEquals(2, saltador.getVidaMaxima());
+        assertEquals(1, saltador.getVidaActual());
+        assertEquals(3, luciernaga.getVidaMaxima());
+        assertEquals(1, luciernaga.getVidaActual());
+        assertEquals(2, avispon.getVidaMaxima());
+        assertEquals(1, avispon.getVidaActual());
+    }
+
 }

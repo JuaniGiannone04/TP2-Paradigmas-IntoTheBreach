@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.entrega_2;
 
+import edu.fiuba.algo3.modelo.GeneradorDeJuego;
+import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
@@ -8,12 +10,14 @@ import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
 import edu.fiuba.algo3.modelo.turno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
+import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.Assert.*;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -116,11 +120,90 @@ public class JuegoTest {
         assertEquals(2, juego.numeroTurno());
     }
 
+    @Test
+    public void test05CicloCompletoDeTurnoEnTablero8x8ResuelveAtaquesEmergeVekYPreparaNuevoTurno() {
+        GeneradorDeJuego generador = new GeneradorDeJuego(new GeneradorDeTablero(), new GeneradorDeFases());
+        Juego juego = generador.crearJuego();
+        List<Casilla> casillas = juego.getTablero().obtenerCasillas();
 
+        FaseJugador faseJugador = (FaseJugador) juego.avanzarFase();
 
+        assertEquals(1, juego.numeroTurno());
+        assertEquals(3, juego.getTablero().obtenerVeks().size());
+        assertEquals(Optional.of(casillas.get(4)), faseJugador.obtenerCasillaMarcada());
+        assertFalse(faseJugador.obtenerAtaquesAnunciados().isEmpty());
 
+        Casilla origenMech = casillas.get(5 * 8 + 1);
+        Mech mechCombate = (Mech) origenMech.getUnidad();
+        faseJugador.moverMech(mechCombate, origenMech, List.of(Direccion.ESTE));
 
+        assertFalse(faseJugador.puedeMover(mechCombate));
+        assertTrue(faseJugador.deshacerDisponible());
 
+        juego.avanzarTurno();
+        if (juego.partidaEnCurso()) {
+            juego.avanzarFase();
+        }
 
+        assertTrue(juego.partidaEnCurso());
+        assertEquals(2, juego.numeroTurno());
+        assertTrue(juego.getEnergiaRedElectrica() < 5);
+        assertEquals(4, juego.getTablero().obtenerVeks().size());
+        assertEquals(Optional.of(casillas.get(6)), faseJugador.obtenerCasillaMarcada());
+        assertFalse(faseJugador.obtenerAtaquesAnunciados().isEmpty());
+        assertTrue(faseJugador.puedeMover(mechCombate));
+        assertEquals(3, mechCombate.guardarPasos());
+        assertTrue(faseJugador.deshacerDisponible());
+    }
+
+    @Test
+    public void test06AlCompletarTurno5ConRedVivaLaPartidaTerminaEnVictoriaSinAvanzarAlTurno6() {
+        Casilla casillaConMech = new Casilla(new Suelo());
+        casillaConMech.colocarUnidad(new Mech(mock(Arma.class), 3));
+
+        Tablero tablero = new Tablero(List.of(casillaConMech));
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
+
+        for (int i = 0; i < 5; i++) {
+            juego.avanzarFase();
+            juego.avanzarTurno();
+            if (juego.partidaEnCurso()) {
+                juego.avanzarFase();
+            }
+        }
+
+        assertFalse(juego.partidaEnCurso());
+        assertTrue(juego.fueGanada());
+        assertEquals(5, juego.numeroTurno());
+    }
+
+    @Test
+    public void test07JuegoExponeTotalDeTurnosYMetricasFinales() {
+        Casilla casillaConMech = new Casilla(new Suelo());
+        Casilla casillaVek = new Casilla(new Suelo());
+        casillaConMech.conectarVecina(Direccion.ESTE, casillaVek);
+        casillaVek.conectarVecina(Direccion.OESTE, casillaConMech);
+
+        Mech mech = new Mech(new edu.fiuba.algo3.modelo.arma.Punio(), 3);
+        casillaConMech.colocarUnidad(mech);
+
+        Tablero tablero = new Tablero(List.of(casillaConMech, casillaVek));
+        edu.fiuba.algo3.modelo.unidad.Saltador saltador = new edu.fiuba.algo3.modelo.unidad.Saltador();
+        tablero.registrarVek(saltador);
+        casillaVek.colocarUnidad(saltador);
+
+        Turno turno = new Turno(tablero);
+        Juego juego = new Juego(tablero, new RedElectrica(5), turno, new EnCurso());
+
+        assertEquals(5, juego.totalTurnos());
+
+        FaseJugador faseJugador = (FaseJugador) juego.avanzarFase();
+        assertTrue(faseJugador.deshacerDisponible());
+
+        faseJugador.atacarConMech(mech, casillaConMech, casillaVek);
+        assertEquals(1, juego.cantidadVeksEliminados());
+        assertEquals(5, juego.getEnergiaRedElectrica());
+    }
 
 }

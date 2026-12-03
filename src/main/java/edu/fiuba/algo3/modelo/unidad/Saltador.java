@@ -1,11 +1,6 @@
 package edu.fiuba.algo3.modelo.unidad;
 
-import edu.fiuba.algo3.modelo.arma.GolpeCuerpoACuerpo;
-import edu.fiuba.algo3.modelo.arma.ProyectilRecto;
-import edu.fiuba.algo3.modelo.terreno.Terreno;
-import edu.fiuba.algo3.modelo.ubicacion.Celda;
-import edu.fiuba.algo3.modelo.ubicacion.Casilla;
-import edu.fiuba.algo3.modelo.ubicacion.Direccion;
+import edu.fiuba.algo3.modelo.arma.AtaqueCuerpoACuerpoSinEmpuje;
 
 public class Saltador extends Vek {
 
@@ -14,12 +9,7 @@ public class Saltador extends Vek {
     }
 
     public Saltador(EstadoSalud estadoSalud) {
-        super(2, 3, estadoSalud);
-    }
-
-    @Override
-    public boolean puedeAtacarDesde(Casilla origen, Casilla objetivo) {
-        return origen.esAdyacenteA(objetivo);
+        super(2, 3, estadoSalud, new AtaqueCuerpoACuerpoSinEmpuje(2), new MovimientoTerrestreVek());
     }
 
     @Override
@@ -28,17 +18,8 @@ public class Saltador extends Vek {
     }
 
     @Override
-    public void atacar(Celda origen, Celda destino) {
-        if (!origen.esAdyacenteA(destino)) {
-            throw new IllegalArgumentException("El Saltador solo puede atacar casillas adyacentes");
-        }
-        Direccion direccion = origen.direccionHacia(destino);
-        origen.propagar(direccion, new GolpeCuerpoACuerpo(direccion, 2));
+    public <T> T aceptar(VisitanteVek<T> visitante) {
+        return visitante.visitarSaltador(this);
     }
-    @Override
-    public boolean puedeTransitar(Terreno terreno) {
-        return terreno.esTransitablePorTerrestre();
-    }
-
 
 }

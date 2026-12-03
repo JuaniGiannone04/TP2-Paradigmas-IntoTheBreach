@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.unidad;
 
-import edu.fiuba.algo3.modelo.terreno.Edificio;
+import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.turno.AtaqueAnunciado;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
@@ -8,18 +8,25 @@ import edu.fiuba.algo3.modelo.ubicacion.Celda;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
 
 public abstract class Vek implements Unidad {
+    private final int vidaMaxima;
     private int vidaActual;
     private Casilla casillaActual;
     private EstadoSalud estadoSalud ;
     private EstadoAccion estado ;
     private int movimientoMaximo;
+    private final Arma arma;
+    private final EstrategiaMovimiento estrategiaMovimiento;
 
 
-    protected Vek(int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud) {
+    protected Vek(int vidaInicial, int movimientoMaximo, EstadoSalud estadoSalud,
+                  Arma arma, EstrategiaMovimiento estrategiaMovimiento) {
+        this.vidaMaxima = vidaInicial;
         this.vidaActual = vidaInicial;
         this.estadoSalud = estadoSalud;
         this.estado = EstadoAccion.DISPONIBLE;
         this.movimientoMaximo = movimientoMaximo;
+        this.arma = arma;
+        this.estrategiaMovimiento = estrategiaMovimiento;
     }
 
     public void asignarCasilla(Casilla casilla) {
@@ -53,16 +60,37 @@ public abstract class Vek implements Unidad {
 
     @Override
     public boolean puedeTransitar(Terreno terreno) {
-        return true;
+        return this.estrategiaMovimiento.puedeTransitar(terreno);
+    }
+
+    @Override
+    public boolean puedeAtravesar(Casilla casilla) {
+        return this.estrategiaMovimiento.puedeAtravesar(casilla);
+    }
+
+    @Override
+    public boolean puedeTerminarEn(Casilla casilla) {
+        return this.estrategiaMovimiento.puedeTerminarEn(casilla);
+    }
+
+    @Override
+    public boolean puedeDetenerseEn(Terreno terreno) {
+        return this.estrategiaMovimiento.puedeDetenerseEn(terreno);
     }
 
     @Override
     public void atacar(Celda origen, Celda destino) {
+        this.arma.atacar(origen, destino);
     }
 
     @Override
     public int getVidaActual() {
         return this.vidaActual;
+    }
+
+    @Override
+    public int getVidaMaxima() {
+        return this.vidaMaxima;
     }
 
     @Override
@@ -86,12 +114,19 @@ public abstract class Vek implements Unidad {
         return this.casillaActual.vecinaAl(direccion);
     }
     public void moverse(Casilla origen, Casilla destino) {
+        if (!this.puedeTerminarEn(destino)) {
+            throw new IllegalStateException("El Vek no puede terminar su movimiento en esa casilla.");
+        }
         origen.moverUnidadHacia(destino);
     }
 
     public int getMovimientoMaximo(){ return movimientoMaximo; }
 
-    public abstract boolean puedeAtacarDesde(Casilla origen, Casilla objetivo);
+    public boolean puedeAtacarDesde(Casilla origen, Casilla objetivo) {
+        return this.arma.esObjetivoValido(origen, objetivo);
+    }
+
+    public abstract <T> T aceptar(VisitanteVek<T> visitante);
 
 
 }

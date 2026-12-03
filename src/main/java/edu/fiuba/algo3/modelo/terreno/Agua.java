@@ -9,6 +9,11 @@ public class Agua implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return false;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return false;
     }

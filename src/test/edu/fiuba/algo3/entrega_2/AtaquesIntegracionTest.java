@@ -5,8 +5,10 @@ import edu.fiuba.algo3.modelo.arma.Canion;
 import edu.fiuba.algo3.modelo.arma.Punio;
 import edu.fiuba.algo3.modelo.terreno.Montana;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
+import edu.fiuba.algo3.modelo.turno.AtaqueAnunciado;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
+import edu.fiuba.algo3.modelo.unidad.Avispon;
 import edu.fiuba.algo3.modelo.unidad.Luciernaga;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Saltador;
@@ -127,6 +129,63 @@ public class AtaquesIntegracionTest {
         assertEquals(0, vek.getVidaActual());
         assertFalse(destino.estaOcupada());
         assertFalse(montana.estaOcupada());
+    }
+
+    @Test
+    public void test05SaltadorAtacaSinEmpujarAlObjetivo() {
+        Casilla origen = new Casilla(new Suelo());
+        Casilla destino = new Casilla(new Suelo());
+        Casilla trasera = new Casilla(new Suelo());
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+        destino.conectarVecina(Direccion.ESTE, trasera);
+        trasera.conectarVecina(Direccion.OESTE, destino);
+
+        Saltador saltador = new Saltador();
+        Mech mech = new Mech(new Punio(), 3);
+        origen.colocarUnidad(saltador);
+        destino.colocarUnidad(mech);
+
+        saltador.atacar(origen, destino);
+
+        assertEquals(1, mech.getVidaActual());
+        assertSame(mech, destino.getUnidad());
+        assertFalse(trasera.estaOcupada());
+    }
+
+    @Test
+    public void test06AvisponAtacaSinEmpujarAlObjetivo() {
+        Casilla origen = new Casilla(new Suelo());
+        Casilla destino = new Casilla(new Suelo());
+        Casilla trasera = new Casilla(new Suelo());
+
+        origen.conectarVecina(Direccion.ESTE, destino);
+        destino.conectarVecina(Direccion.OESTE, origen);
+        destino.conectarVecina(Direccion.ESTE, trasera);
+        trasera.conectarVecina(Direccion.OESTE, destino);
+
+        Avispon avispon = new Avispon();
+        Mech mech = new Mech(new Punio(), 3);
+        origen.colocarUnidad(avispon);
+        destino.colocarUnidad(mech);
+
+        avispon.atacar(origen, destino);
+
+        assertEquals(2, mech.getVidaActual());
+        assertSame(mech, destino.getUnidad());
+        assertFalse(trasera.estaOcupada());
+    }
+
+    @Test
+    public void test07AtaqueAnunciadoDeVekApuntandoAlBordeDelMapaNoFalla() {
+        Casilla casillaBorde = new Casilla(new Suelo());
+        Saltador saltador = new Saltador();
+        casillaBorde.colocarUnidad(saltador);
+
+        AtaqueAnunciado ataque = new AtaqueAnunciado(saltador, Direccion.NORTE);
+
+        assertDoesNotThrow(() -> assertTrue(ataque.ejecutar()));
     }
 
 }

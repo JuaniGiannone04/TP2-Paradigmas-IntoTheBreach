@@ -13,6 +13,7 @@ import javafx.scene.input.MouseEvent;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ControladorDeMovimiento {
 
@@ -58,6 +59,10 @@ public class ControladorDeMovimiento {
     }
 
     private void alClickear(VistaCasilla vista) {
+        if (!vistaPartida.partidaEnCurso()) {
+            return;
+        }
+
         VistaUnidad unidad = vista.getVistaUnidad();
 
         if(mechSeleccionado != null && botonAtacar.isSelected()) {
@@ -106,7 +111,7 @@ public class ControladorDeMovimiento {
     }
 
     private void deshacer() {
-        if (mechSeleccionado == null) {
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null) {
             return;
         }
 
@@ -117,8 +122,11 @@ public class ControladorDeMovimiento {
             return;
         }
 
+        actualizarDespuesDeAccion();
+    }
+
+    public void limpiarSeleccion() {
         deseleccionar();
-        vistaPartida.actualizarUnidades();
     }
 
     private void deseleccionar() {
@@ -139,7 +147,7 @@ public class ControladorDeMovimiento {
     public void mostrarOpciones() {
         limpiarResaltados();
 
-        if(mechSeleccionado == null){
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null) {
             return;
         }
 
@@ -176,13 +184,18 @@ public class ControladorDeMovimiento {
     }
 
     public void atacar(VistaCasilla destino) {
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null || origen == null) {
+            return;
+        }
+
         Mech mech = mechSeleccionado.getMech();
 
         Casilla casillaOrigen = casillaPorVista.get(origen);
         Casilla casillaDestino = casillaPorVista.get(destino);
 
-        if(!tablero.objetivosValidosDe(mech).contains(casillaOrigen)){
+        if (!tablero.objetivosValidosDe(mech).contains(casillaDestino)) {
             mensaje.mostrar("El objetivo no es valido");
+            return;
         }
 
         try {
@@ -196,12 +209,16 @@ public class ControladorDeMovimiento {
     }
 
     public void actualizarDespuesDeAccion() {
-        deshacer();
+        deseleccionar();
 
         vistaPartida.actualizarUnidades();
+        vistaPartida.actualizarHUD();
 
         controladorTablero.actualizar();
 
         controladorTablero.mostrarAtaquesAnunciados(faseJugador.obtenerAtaquesAnunciados());
+        controladorTablero.mostrarEmergencia(
+                vistaPartida.partidaEnCurso() ? faseJugador.obtenerCasillaMarcada() : Optional.empty()
+        );
     }
 }

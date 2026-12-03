@@ -56,6 +56,18 @@ public class ControladorCasilla implements VisitanteTerreno {
     public void resaltarAtaque() {
         this.vista.resaltarAtaque();
     }
+
+    public void resaltarAtaque(int orden) {
+        this.vista.resaltarAtaque(orden);
+    }
+
+    public void resaltarEmergencia() {
+        this.vista.resaltarEmergencia();
+    }
+
+    public void quitarResaltadoEmergencia() {
+        this.vista.quitarResaltadoEmergencia();
+    }
     @Override
     public void visitarAgua() {
         this.vista.mostrarAgua();
