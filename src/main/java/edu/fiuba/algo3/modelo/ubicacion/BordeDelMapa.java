@@ -25,7 +25,7 @@ public class BordeDelMapa implements Celda {
 
     @Override
     public boolean estaEnLineaRectaHacia(Direccion direccion, Celda destino) {
-        return false;
+        return this == destino;
     }
 
     @Override

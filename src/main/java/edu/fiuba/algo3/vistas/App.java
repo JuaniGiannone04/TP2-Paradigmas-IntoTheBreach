@@ -2,6 +2,7 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.ControladorDeMovimiento;
 import edu.fiuba.algo3.controllers.ControladorTablero;
+import edu.fiuba.algo3.controllers.ControladorTurnos;
 import edu.fiuba.algo3.modelo.GeneradorDeJuego;
 import edu.fiuba.algo3.modelo.GeneradorDeTablero;
 import edu.fiuba.algo3.modelo.Juego;
@@ -12,6 +13,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -29,9 +32,16 @@ public class App extends Application {
         VistaTablero vistaTablero = controladorTablero.getVista();
         VistaRedElectrica vistaRed = new VistaRedElectrica(juego.getRedElectrica());
         VistaContadorEdificios vistaEdificios = new VistaContadorEdificios(juego.getTablero());
-        VistaPartida vistaPartida = new VistaPartida(juego, vistaTablero);
+        VistaEstadoTurno vistaEstadoTurno = new VistaEstadoTurno(juego);
+        VistaFinPartida vistaFinPartida = new VistaFinPartida();
+        VistaPartida vistaPartida = new VistaPartida(
+                juego, vistaTablero, vistaRed, vistaEdificios, vistaEstadoTurno, vistaFinPartida
+        );
         controladorTablero.mostrarAtaquesAnunciados(
                 vistaPartida.getFaseJugador().obtenerAtaquesAnunciados()
+        );
+        controladorTablero.mostrarEmergencia(
+                vistaPartida.getFaseJugador().obtenerCasillaMarcada()
         );
 
         Button botonDeshacer = new Button("↩ Deshacer");
@@ -41,10 +51,16 @@ public class App extends Application {
 
         ToggleButton botonAtacar = new ToggleButton("Atacar");
 
-
+        Button botonTerminarTurno = new Button("Terminar Turno");
+        botonTerminarTurno.setStyle(
+                "-fx-background-color: #b45309;" +
+                "-fx-text-fill: #ffffff;" +
+                "-fx-font-weight: bold;" +
+                "-fx-background-radius: 6;" +
+                "-fx-padding: 6 14 6 14;");
 
         VistaMensaje mensaje = new VistaMensaje();
-        new ControladorDeMovimiento(
+        ControladorDeMovimiento controladorDeMovimiento = new ControladorDeMovimiento(
                 vistaTablero,
                 juego.getTablero(),
                 vistaPartida,
@@ -52,13 +68,30 @@ public class App extends Application {
                 mensaje,
                 botonAtacar,
                 controladorTablero
-
         );
-        VBox raiz = new VBox(10, vistaRed, vistaEdificios, vistaTablero, mensaje, botonDeshacer, botonAtacar);
-        raiz.setPadding(new Insets(15, 20, 15, 20));
-        raiz.setAlignment(Pos.CENTER);
 
-        Scene scene = new Scene(raiz, 800, 800);
+        new ControladorTurnos(
+                juego,
+                vistaPartida,
+                controladorTablero,
+                controladorDeMovimiento,
+                botonTerminarTurno,
+                mensaje
+        );
+
+        HBox barraHUD = new HBox(24, vistaRed, vistaEdificios, vistaEstadoTurno);
+        barraHUD.setAlignment(Pos.CENTER);
+
+        HBox panelControles = new HBox(12, botonDeshacer, botonAtacar, botonTerminarTurno);
+        panelControles.setAlignment(Pos.CENTER);
+
+        VBox contenidoPrincipal = new VBox(10, barraHUD, vistaTablero, mensaje, panelControles);
+        contenidoPrincipal.setPadding(new Insets(15, 20, 15, 20));
+        contenidoPrincipal.setAlignment(Pos.CENTER);
+
+        StackPane raiz = new StackPane(contenidoPrincipal, vistaFinPartida);
+
+        Scene scene = new Scene(raiz, 860, 820);
         stage.setTitle("Into the Breach - Tablero");
         stage.setScene(scene);
         stage.show();

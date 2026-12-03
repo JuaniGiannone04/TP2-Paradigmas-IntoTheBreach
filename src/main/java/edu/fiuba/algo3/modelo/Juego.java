@@ -6,6 +6,8 @@ import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 
 public class Juego {
+    public static final int TOTAL_TURNOS = 5;
+
     private final Tablero tablero;
     private final RedElectrica redElectrica;
     private final Turno turno;
@@ -50,6 +52,10 @@ public class Juego {
 
     public int numeroTurno(){
         return turno.obtenerNumero();
+    }
+
+    public int totalTurnos() {
+        return TOTAL_TURNOS;
     }
 
     public boolean partidaEnCurso(){

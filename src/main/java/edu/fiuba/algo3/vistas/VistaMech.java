@@ -2,16 +2,14 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import javafx.geometry.Pos;
 import javafx.scene.Cursor;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 
 public class VistaMech extends VistaUnidad {
     private Mech mech;
-    private VistaCasilla casillaActual;
     private final Polygon indicadorSeleccion;
+    private final ReproductorSonido sonidoInicializando;
 
     @Override
     public boolean esSeleccionable() { return true; }
@@ -22,7 +20,7 @@ public class VistaMech extends VistaUnidad {
     }
 
     public VistaMech(TipoDeMech tipo, Mech mech) {
-        super(tipo.ruta(), tipo.ancho());
+        super(tipo.ruta(), tipo.ancho(), tipo.rx(), tipo.ry(), tipo.rw(), tipo.rh());
         this.setCursor(Cursor.HAND);
         this.mech = mech;
 
@@ -37,15 +35,12 @@ public class VistaMech extends VistaUnidad {
         this.indicadorSeleccion.setMouseTransparent(true);
         this.indicadorSeleccion.setVisible(false);
         this.indicadorSeleccion.setTranslateY(-10);
+        this.sonidoInicializando = new ReproductorSonido("/sonidos/mech/Initializing.wav");
+        this.sonidoInicializando.vincularClickEnEscena(this);
+        this.indicadorSeleccion.managedProperty().bind(this.indicadorSeleccion.visibleProperty());
 
-        StackPane.setAlignment(this.indicadorSeleccion, Pos.TOP_CENTER);
-        this.getChildren().add(this.indicadorSeleccion);
-    }
-
-    public void ubicarEn(VistaTablero tablero, int columna, int fila) {
-        VistaCasilla vistaCasilla = tablero.obtenerVistaEn(columna, fila);
-        vistaCasilla.ponerUnidad(this);
-        this.casillaActual = vistaCasilla;
+        this.getChildren().add(0, this.indicadorSeleccion);
+        actualizarEstado();
     }
 
     public void seleccionar() {

@@ -9,8 +9,18 @@ public interface Unidad {
     void aplicarEfectoAgua();
     void aplicarEfectoAcido();
     boolean puedeTransitar(Terreno terreno);
+    default boolean puedeAtravesar(Casilla casilla) {
+        return !casilla.estaOcupada() && puedeTransitar(casilla.getTerreno());
+    }
+    default boolean puedeTerminarEn(Casilla casilla) {
+        return !casilla.estaOcupada() && puedeTransitar(casilla.getTerreno());
+    }
+    default boolean puedeDetenerseEn(Terreno terreno) {
+        return puedeTransitar(terreno);
+    }
     void atacar(Celda origen, Celda destino);
     int getVidaActual();
+    default int getVidaMaxima() { return getVidaActual(); }
     boolean estaContaminado();
     void asignarCasilla(Casilla casilla);
     void abandonarCasilla();

@@ -39,15 +39,16 @@ public class Tablero {
     private Map<Casilla, List<Direccion>> caminosAlcanzablesDesde(
             Casilla origen, Unidad unidad, int alcance) {
 
-        Map<Casilla, List<Direccion>> caminos = new LinkedHashMap<>();
+        Map<Casilla, List<Direccion>> visitados = new LinkedHashMap<>();
+        Map<Casilla, List<Direccion>> destinosValidos = new LinkedHashMap<>();
         Queue<Casilla> pendientes = new ArrayDeque<>();
 
-        caminos.put(origen, List.of());
+        visitados.put(origen, List.of());
         pendientes.add(origen);
 
         while (!pendientes.isEmpty()) {
             Casilla actual = pendientes.remove();
-            List<Direccion> camino = caminos.get(actual);
+            List<Direccion> camino = visitados.get(actual);
 
             if (camino.size() >= alcance) {
                 continue;
@@ -62,22 +63,33 @@ public class Tablero {
 
                 Casilla siguiente = (Casilla) vecina;
 
-                if (caminos.containsKey(siguiente) ||
-                        !siguiente.puedeSerOcupadaPor(unidad)) {
+                if (visitados.containsKey(siguiente)) {
+                    continue;
+                }
+
+                boolean puedeAtravesar = siguiente.puedeSerAtravesadaPor(unidad);
+                boolean puedeTerminar = siguiente.puedeTerminarMovimiento(unidad);
+
+                if (!puedeAtravesar && !puedeTerminar) {
                     continue;
                 }
 
                 List<Direccion> nuevoCamino = new ArrayList<>(camino);
                 nuevoCamino.add(direccion);
 
-                caminos.put(siguiente, nuevoCamino);
-                pendientes.add(siguiente);
+                visitados.put(siguiente, nuevoCamino);
+
+                if (puedeTerminar) {
+                    destinosValidos.put(siguiente, nuevoCamino);
+                }
+
+                if (puedeAtravesar) {
+                    pendientes.add(siguiente);
+                }
             }
         }
 
-        caminos.remove(origen);
-
-        return caminos;
+        return destinosValidos;
     }
 
     public Optional<List<Direccion>> caminoHasta(
@@ -219,7 +231,7 @@ public class Tablero {
         }
 
         for(Casilla destino : this.casillas){
-            if(mech.esObbjetivoValido(origen.get(), destino)){
+            if(mech.esObjetivoValido(origen.get(), destino)){
                 objetivosValidos.add(destino);
             }
         }

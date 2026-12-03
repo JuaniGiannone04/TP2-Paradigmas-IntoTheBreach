@@ -33,6 +33,8 @@ public class GeneradorDeTablero {
         grillaTemporal[2][2].cambiarTerreno(new Edificio(redElectrica));
         grillaTemporal[2][3].cambiarTerreno(new Edificio(redElectrica));
         grillaTemporal[5][4].cambiarTerreno(new Edificio(redElectrica));
+        grillaTemporal[6][1].cambiarTerreno(new Edificio(redElectrica));
+        grillaTemporal[1][6].cambiarTerreno(new Edificio(redElectrica));
 
         grillaTemporal[7][6].cambiarTerreno(new Agua());
         grillaTemporal[7][7].cambiarTerreno(new Agua());

@@ -285,4 +285,6 @@ public class MechTest {
 
         assertEquals(2, mech.getVidaActual());
     }
+
+
 }

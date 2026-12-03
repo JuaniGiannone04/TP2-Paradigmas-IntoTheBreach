@@ -9,6 +9,11 @@ public class Montana implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return false;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return true;
     }

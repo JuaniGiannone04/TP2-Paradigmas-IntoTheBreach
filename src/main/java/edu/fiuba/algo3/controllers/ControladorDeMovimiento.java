@@ -13,6 +13,7 @@ import javafx.scene.input.MouseEvent;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ControladorDeMovimiento {
 
@@ -26,6 +27,8 @@ public class ControladorDeMovimiento {
     private final VistaPartida vistaPartida;
     private final ToggleButton botonAtacar;
     private final ControladorTablero controladorTablero;
+    private ReproductorSonido sonidoMovimiento;
+    private ReproductorSonido sonidoDeshacerMovimiento;
 
     private VistaCasilla origen;
     private VistaMech mechSeleccionado;
@@ -46,6 +49,9 @@ public class ControladorDeMovimiento {
 
         this.botonAtacar.setDisable(true);
         this.botonAtacar.setOnAction(e -> mostrarOpciones());
+        this.sonidoMovimiento = new ReproductorSonido("/sonidos/mech/pasoMech.wav");
+        this.sonidoDeshacerMovimiento = new ReproductorSonido("/sonidos/mech/deshacerMovimiento.wav");
+
 
         List<Casilla> casillas = tablero.obtenerCasillas();
 
@@ -58,6 +64,10 @@ public class ControladorDeMovimiento {
     }
 
     private void alClickear(VistaCasilla vista) {
+        if (!vistaPartida.partidaEnCurso()) {
+            return;
+        }
+
         VistaUnidad unidad = vista.getVistaUnidad();
 
         if(mechSeleccionado != null && botonAtacar.isSelected()) {
@@ -98,6 +108,7 @@ public class ControladorDeMovimiento {
             List<Direccion> camino = tablero.caminoHasta(casillaOrigen, casillaDestino).orElseThrow(
                     () -> new IllegalArgumentException("La casilla destino no es alcanzable"));
             faseJugador.moverMech(mech, casillaOrigen, camino);
+            sonidoMovimiento.reproducir();
         } catch (RuntimeException error) {
             mensaje.mostrar(error.getMessage());
             return;
@@ -106,18 +117,24 @@ public class ControladorDeMovimiento {
     }
 
     private void deshacer() {
-        if (mechSeleccionado == null) {
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null) {
             return;
         }
 
         try {
             faseJugador.deshacerMovimiento(mechSeleccionado.getMech());
+            sonidoDeshacerMovimiento.reproducir();
+
         } catch (RuntimeException error) {
             mensaje.mostrar(error.getMessage());
             return;
         }
 
         actualizarDespuesDeAccion();
+    }
+
+    public void limpiarSeleccion() {
+        deseleccionar();
     }
 
     private void deseleccionar() {
@@ -138,7 +155,7 @@ public class ControladorDeMovimiento {
     public void mostrarOpciones() {
         limpiarResaltados();
 
-        if(mechSeleccionado == null){
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null) {
             return;
         }
 
@@ -175,12 +192,16 @@ public class ControladorDeMovimiento {
     }
 
     public void atacar(VistaCasilla destino) {
+        if (!vistaPartida.partidaEnCurso() || mechSeleccionado == null || origen == null) {
+            return;
+        }
+
         Mech mech = mechSeleccionado.getMech();
 
         Casilla casillaOrigen = casillaPorVista.get(origen);
         Casilla casillaDestino = casillaPorVista.get(destino);
 
-        if(!tablero.objetivosValidosDe(mech).contains(casillaDestino)){
+        if (!tablero.objetivosValidosDe(mech).contains(casillaDestino)) {
             mensaje.mostrar("El objetivo no es valido");
             return;
         }
@@ -199,9 +220,13 @@ public class ControladorDeMovimiento {
         deseleccionar();
 
         vistaPartida.actualizarUnidades();
+        vistaPartida.actualizarHUD();
 
         controladorTablero.actualizar();
 
         controladorTablero.mostrarAtaquesAnunciados(faseJugador.obtenerAtaquesAnunciados());
+        controladorTablero.mostrarEmergencia(
+                vistaPartida.partidaEnCurso() ? faseJugador.obtenerCasillaMarcada() : Optional.empty()
+        );
     }
 }

@@ -1,14 +1,12 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Juego;
-import edu.fiuba.algo3.modelo.arma.Artilleria;
-import edu.fiuba.algo3.modelo.arma.Canion;
-import edu.fiuba.algo3.modelo.arma.Punio;
 import edu.fiuba.algo3.modelo.turno.FaseJugador;
-import edu.fiuba.algo3.modelo.turno.Turno;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Tablero;
-import edu.fiuba.algo3.modelo.unidad.*;
+import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,14 +15,29 @@ import java.util.Map;
 public class VistaPartida {
 
     private static final int DIMENSION  = 8;
+    private final Juego juego;
     private final FaseJugador faseJugador;
     private final Tablero tablero;
     private final VistaTablero vistaTablero;
+    private final VistaRedElectrica vistaRedElectrica;
+    private final VistaContadorEdificios vistaContadorEdificios;
+    private final VistaEstadoTurno vistaEstadoTurno;
+    private final VistaFinPartida vistaFinPartida;
+    private final FabricaVistaVek fabricaVistaVek = new FabricaVistaVek();
 
 
-    public VistaPartida(Juego juego, VistaTablero vistaTablero) {
+    public VistaPartida(Juego juego, VistaTablero vistaTablero,
+                        VistaRedElectrica vistaRedElectrica,
+                        VistaContadorEdificios vistaContadorEdificios,
+                        VistaEstadoTurno vistaEstadoTurno,
+                        VistaFinPartida vistaFinPartida) {
+        this.juego = juego;
         this.tablero = juego.getTablero();
         this.vistaTablero = vistaTablero;
+        this.vistaRedElectrica = vistaRedElectrica;
+        this.vistaContadorEdificios = vistaContadorEdificios;
+        this.vistaEstadoTurno = vistaEstadoTurno;
+        this.vistaFinPartida = vistaFinPartida;
 
         List<Casilla> casillasModelo = juego.getTablero().obtenerCasillas();
 
@@ -33,12 +46,20 @@ public class VistaPartida {
         colocarMech(casillasModelo, vistaTablero, TipoDeMech.ARTILLERIA, 4, 4);
         colocarMech(casillasModelo, vistaTablero, TipoDeMech.CANION, 7, 4);
 
-        colocarVek(casillasModelo, vistaTablero, TipoDeVek.SALTADOR, 2, 3);
-        colocarVek(casillasModelo, vistaTablero, TipoDeVek.LUCIERNAGA, 5, 5);
-        colocarVek(casillasModelo, vistaTablero, TipoDeVek.AVISPON, 3, 4);
-
         this.faseJugador = (FaseJugador) juego.avanzarFase();
         actualizarUnidades();
+        actualizarHUD();
+    }
+
+    public boolean partidaEnCurso() {
+        return juego.partidaEnCurso();
+    }
+
+    public void actualizarHUD() {
+        vistaRedElectrica.actualizar();
+        vistaContadorEdificios.actualizar();
+        vistaEstadoTurno.actualizar(faseJugador.deshacerDisponible());
+        vistaFinPartida.actualizar(juego);
     }
 
     public FaseJugador getFaseJugador() {
@@ -52,16 +73,6 @@ public class VistaPartida {
         Mech mech = (Mech) casillaModelo.getUnidad();
 
         new VistaMech(tipo, mech).ubicarEn(vistaTablero, columna, fila);
-    }
-
-    private void colocarVek(List<Casilla> casillasModelo, VistaTablero vistaTablero,
-                            TipoDeVek tipo, int columna, int fila) {
-        Casilla casillaModelo = casillasModelo.get(fila * DIMENSION + columna);
-
-        Vek vek = (Vek) casillaModelo.getUnidad();
-
-        vistaTablero.colocar(new VistaVek(tipo, vek), columna, fila);
-
     }
 
     public void actualizarUnidades() {
@@ -79,6 +90,12 @@ public class VistaPartida {
             }
         }
 
+        for (Vek vek : tablero.obtenerVeks()) {
+            if (!vistas.containsKey(vek)) {
+                vistas.put(vek, fabricaVistaVek.crear(vek));
+            }
+        }
+
         for (int i = 0; i < casillas.size(); i++) {
             Casilla casilla = casillas.get(i);
 
@@ -86,37 +103,12 @@ public class VistaPartida {
                 continue;
             }
 
-            Unidad unidad = casilla.getUnidad();
-            VistaUnidad vistaUnidad = vistas.get(unidad);
-
-            if (vistaUnidad == null) {
-                vistaUnidad = crearVistaVek((Vek) unidad);
-            }
-
-            int columna = i % DIMENSION;
-            int fila = i / DIMENSION;
-
-            if (vistaUnidad instanceof VistaMech) {
-                ((VistaMech) vistaUnidad).ubicarEn(vistaTablero, columna, fila);
-            } else {
-                vistaTablero.colocar(vistaUnidad, columna, fila);
+            VistaUnidad vistaUnidad = vistas.get(casilla.getUnidad());
+            if (vistaUnidad != null) {
+                vistaUnidad.actualizarEstado();
+                vistaUnidad.ubicarEn(vistaTablero, i % DIMENSION, i / DIMENSION);
             }
         }
     }
-        private VistaVek crearVistaVek(Vek vek){
-            if(vek instanceof Saltador){
-                return new VistaVek(TipoDeVek.SALTADOR, vek);
-            }
-
-            if(vek instanceof Luciernaga){
-                return new VistaVek(TipoDeVek.LUCIERNAGA, vek);
-            }
-
-            if(vek instanceof Avispon){
-                return new VistaVek(TipoDeVek.AVISPON, vek);
-            }
-            throw new IllegalArgumentException("Tipo de vek desconocido");
-        }
-
 
 }

@@ -344,8 +344,7 @@ public class MovimientoMechTest {
         assertThrows(IllegalStateException.class, () ->
                 origen.moverUnidadPor(List.of(Direccion.ESTE)));
     }
-// El test aun falla
-    /*
+
     @Test
     public void test22AtravesarAcidoSinDetenerseContaminaAlMech() {
         Casilla origen = new Casilla(new Suelo());
@@ -357,11 +356,11 @@ public class MovimientoMechTest {
         origen.colocarUnidad(mech);
 
         origen.moverUnidadPor(List.of(Direccion.ESTE, Direccion.ESTE));
-        
+
         assertTrue(mech.estaContaminado());
 
     }
-*/
+
     @Test
     public void test23TerminarElMovimientoSobreAcidoContaminaAlMech() {
         Casilla origen = new Casilla(new Suelo());
@@ -419,5 +418,20 @@ public class MovimientoMechTest {
         agua.moverUnidadPor(List.of(Direccion.ESTE));
 
         assertDoesNotThrow(() -> mech.atacar(suelo2, agua));
+    }
+
+    @Test
+    public void test27FallarMovimientoDespuesDeAtravesarAcidoNoContaminaAlMech() {
+        Casilla origen = new Casilla(new Suelo());
+        Casilla acido = new Casilla(new Acido());
+        Casilla montana = new Casilla(new Montana());
+        conectarHorizontal(origen, acido);
+        conectarHorizontal(acido, montana);
+        Mech mech = new Mech(new Punio(), 3, 3);
+        origen.colocarUnidad(mech);
+
+        assertThrows(IllegalStateException.class, () ->
+                origen.moverUnidadPor(List.of(Direccion.ESTE, Direccion.ESTE)));
+        assertFalse(mech.estaContaminado());
     }
 }

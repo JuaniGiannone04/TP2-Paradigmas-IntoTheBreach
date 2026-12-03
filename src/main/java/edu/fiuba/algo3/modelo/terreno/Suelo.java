@@ -9,6 +9,11 @@ public class Suelo implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return true;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return false;
     }

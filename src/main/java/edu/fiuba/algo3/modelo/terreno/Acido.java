@@ -9,12 +9,22 @@ public class Acido implements Terreno {
     }
 
     @Override
+    public boolean esSeguroParaVekTerrestre() {
+        return false;
+    }
+
+    @Override
     public boolean bloqueaDisparoDirecto() {
         return false;
     }
 
     @Override
     public void aplicarEfecto(Unidad unidad) {
+        unidad.aplicarEfectoAcido();
+    }
+
+    @Override
+    public void aplicarEfectoAlAtravesar(Unidad unidad) {
         unidad.aplicarEfectoAcido();
     }
 

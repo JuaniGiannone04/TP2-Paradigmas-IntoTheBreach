@@ -7,7 +7,10 @@ import edu.fiuba.algo3.modelo.IA.PrioridadAcercamiento;
 import edu.fiuba.algo3.modelo.IA.PrioridadVek;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Punio;
+import edu.fiuba.algo3.modelo.terreno.Acido;
+import edu.fiuba.algo3.modelo.terreno.Agua;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
+import edu.fiuba.algo3.modelo.terreno.Montana;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
@@ -296,8 +299,7 @@ public class IAVekTest {
     }
 
 
-    // EL PROBLEMA ACA ES QUE SE ESTA ATACANDO UN MECH INTENTANDO ATACAR UN EDIFICIO
-    /*@Test
+    @Test
     public void test09LuciernagaNoAtacaEdificioBloqueado() {
 
         RedElectrica redElectrica = new RedElectrica(5);
@@ -336,14 +338,14 @@ public class IAVekTest {
                 )
         );
 
-        IAVek ia = new IAVek(tablero, luciernaga);
+        IAVek ia = new IAVek();
 
-        DecisionVek decision = ia.decidir();
+        DecisionVek decision = ia.decidir(tablero, luciernaga);
 
         assertNotNull(decision);
         assertSame(casillaLuciernaga, decision.getDestino());
         assertEquals(Direccion.NORTE, decision.getDireccionAtaque());
-    }*/
+    }
 
 
     @Test

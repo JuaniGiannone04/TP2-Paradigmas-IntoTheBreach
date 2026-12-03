@@ -31,6 +31,6 @@ public class GeneradorVistaTablero {
         }
 
         VistaTablero vistaTablero = new VistaTablero(vistas);
-        return new ControladorTablero(tablero, vistaTablero, controladores);
+        return new ControladorTablero(vistaTablero, controladores);
     }
 }

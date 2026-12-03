@@ -20,12 +20,14 @@ public class IAVek {
     }
 
     public DecisionVek decidir(Tablero tablero, Vek vek) {
-
+        Casilla casillaActual = vek.getCasillaActual();
         List<Casilla> alcanzables = new ArrayList<>();
 
-        alcanzables.add(vek.getCasillaActual());
+        if (casillaActual != null && casillaActual.permitePermanecerA(vek)) {
+            alcanzables.add(casillaActual);
+        }
 
-        alcanzables.addAll(tablero.casillasAlcanzablesDesde(vek.getCasillaActual(), vek, vek.getMovimientoMaximo()));
+        alcanzables.addAll(tablero.casillasAlcanzablesDesde(casillaActual, vek, vek.getMovimientoMaximo()));
 
         return prioridades.evaluar(vek, tablero, alcanzables);
     }

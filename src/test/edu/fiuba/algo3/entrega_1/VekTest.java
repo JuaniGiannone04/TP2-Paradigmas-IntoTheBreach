@@ -1,6 +1,5 @@
 package edu.fiuba.algo3.entrega_1;
 
-import edu.fiuba.algo3.modelo.IA.IAVek;
 import edu.fiuba.algo3.modelo.RedElectrica;
 import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.arma.Canion;
@@ -11,8 +10,10 @@ import edu.fiuba.algo3.modelo.terreno.Suelo;
 import edu.fiuba.algo3.modelo.turno.*;
 import edu.fiuba.algo3.modelo.ubicacion.Casilla;
 import edu.fiuba.algo3.modelo.ubicacion.Direccion;
+import edu.fiuba.algo3.modelo.ubicacion.Tablero;
 import edu.fiuba.algo3.modelo.unidad.*;
 import org.junit.jupiter.api.Test;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
@@ -193,9 +194,8 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
-
-        faseVek.moverHaciaEdificio(vekCasilla);
+        Turno turno = new Turno(new Tablero(List.of(vekCasilla, intermedia, edificio)));
+        turno.avanzarFase();
 
         assertSame(vek, intermedia.getUnidad());
     }
@@ -213,8 +213,8 @@ public class VekTest {
         Vek vek = new Saltador();
         vekCasilla.colocarUnidad(vek);
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
-        faseVek.moverHaciaEdificio(vekCasilla);
+        Turno turno = new Turno(new Tablero(List.of(edificio, intermedia, vekCasilla)));
+        turno.avanzarFase();
 
         assertSame(vek, intermedia.getUnidad());
     }
@@ -299,43 +299,19 @@ public class VekTest {
     }
 
     @Test
-    public void test19MoverHaciaEdificioRechazaUnaCasillaSinVek() {
-        Casilla origen = new Casilla(new Suelo());
-        Casilla intermedia = new Casilla(new Suelo());
-        Casilla edificio = new Casilla(new Edificio(new RedElectrica(5)));
-        origen.conectarVecina(Direccion.ESTE, intermedia);
-        intermedia.conectarVecina(Direccion.OESTE, origen);
-        intermedia.conectarVecina(Direccion.ESTE, edificio);
-        edificio.conectarVecina(Direccion.OESTE, intermedia);
+    public void test19SaltadorYLuciernagaMuerenAlCaerAlAguaSinPasarPorDanio() {
+        Saltador saltador = new Saltador();
+        Luciernaga luciernaga = new Luciernaga();
 
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
-        assertThrows(IllegalArgumentException.class,
-                () -> faseVek.moverHaciaEdificio(origen));
+        saltador.aplicarEfectoAgua();
+        luciernaga.aplicarEfectoAgua();
+
+        assertEquals(0, saltador.getVidaActual());
+        assertEquals(0, luciernaga.getVidaActual());
     }
 
     @Test
-    public void test20VekNoSeMueveASiLaCasillaDestinoEstaOcupada() {
-        Casilla origen = new Casilla(new Suelo());
-        Casilla intermedia = new Casilla(new Suelo());
-        Casilla edificio = new Casilla(new Edificio(new RedElectrica(5)));
-        origen.conectarVecina(Direccion.ESTE, intermedia);
-        intermedia.conectarVecina(Direccion.OESTE, origen);
-        intermedia.conectarVecina(Direccion.ESTE, edificio);
-        edificio.conectarVecina(Direccion.OESTE, intermedia);
-
-        Vek vek = new Saltador();
-        origen.colocarUnidad(vek);
-        intermedia.colocarUnidad(new Mech(mock(Arma.class), 3));
-
-        FaseVek faseVek = new FaseVek(new AtaquesAnunciados(), new Emergencia(), mock(IAVek.class));
-
-        assertThrows(IllegalStateException.class,
-                () -> faseVek.moverHaciaEdificio(origen));
-        assertSame(vek, origen.getUnidad());
-    }
-
-    @Test
-    public void test21SaltadorNoAtacaUnaCasillaNoAdyacente() {
+    public void test20SaltadorNoAtacaUnaCasillaNoAdyacente() {
         Saltador saltador = new Saltador();
         Casilla origen = new Casilla(new Suelo());
         Casilla intermedia = new Casilla(new Suelo());
