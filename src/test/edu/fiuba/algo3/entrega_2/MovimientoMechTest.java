@@ -344,8 +344,7 @@ public class MovimientoMechTest {
         assertThrows(IllegalStateException.class, () ->
                 origen.moverUnidadPor(List.of(Direccion.ESTE)));
     }
-// El test aun falla
-    /*
+
     @Test
     public void test22AtravesarAcidoSinDetenerseContaminaAlMech() {
         Casilla origen = new Casilla(new Suelo());
@@ -361,7 +360,7 @@ public class MovimientoMechTest {
         assertTrue(mech.estaContaminado());
 
     }
-*/
+
     @Test
     public void test23TerminarElMovimientoSobreAcidoContaminaAlMech() {
         Casilla origen = new Casilla(new Suelo());

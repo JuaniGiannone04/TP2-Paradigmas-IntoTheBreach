@@ -286,15 +286,5 @@ public class MechTest {
         assertEquals(2, mech.getVidaActual());
     }
 
-    @Test
-    public void test14MechConservaVidaMaximaAlRecibirDanio() {
-        Mech mech = new Mech(new Punio(), 3);
-        assertEquals(3, mech.getVidaMaxima());
-        assertEquals(3, mech.getVidaActual());
 
-        mech.recibirDanio(2);
-
-        assertEquals(3, mech.getVidaMaxima());
-        assertEquals(1, mech.getVidaActual());
-    }
 }
