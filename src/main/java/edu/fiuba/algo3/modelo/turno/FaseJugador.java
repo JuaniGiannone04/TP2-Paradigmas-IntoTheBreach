@@ -75,7 +75,11 @@ public class FaseJugador implements Fase {
         deshacerDisponible = false;
     }
 
-    public void atacarConMech(Mech mech, Celda origen, Celda destino) {
+    public void atacarConMech(Mech mech, Casilla origen, Celda destino) {
+        if(!origen.contieneUnidad(mech)){
+            throw new IllegalStateException("El mech seleccionado no esta en la casilla origen");
+        }
+
         if (mechsQueAtacaron.contains(mech)) {
             throw new IllegalStateException("El Mech ya atacó en este turno");
         }
