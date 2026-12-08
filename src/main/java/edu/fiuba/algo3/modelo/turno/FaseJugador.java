@@ -11,14 +11,16 @@ public class FaseJugador implements Fase {
 
     private final AtaquesAnunciados ataquesAnunciados;
     private final Emergencia emergencia;
-    private final Map<Mech, MovimientoEjecutado> movimientos = new HashMap<>();
-    private final List<Mech> mechsQueAtacaron = new ArrayList<>();
+    private final Map<Mech, MovimientoEjecutado> movimientos;
+    private final List<Mech> mechsQueAtacaron;
     private boolean deshacerDisponible = true;
 
 
-    public FaseJugador(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia) {
+    public FaseJugador(AtaquesAnunciados ataquesAnunciados, Emergencia emergencia, Map<Mech, MovimientoEjecutado> movimientos, List<Mech> mechsQueAtacaron) {
         this.ataquesAnunciados = ataquesAnunciados;
         this.emergencia = emergencia;
+        this.movimientos = movimientos;
+        this.mechsQueAtacaron = mechsQueAtacaron;
     }
 
     @Override

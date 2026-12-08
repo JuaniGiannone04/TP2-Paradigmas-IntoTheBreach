@@ -1,7 +1,10 @@
 package edu.fiuba.algo3.modelo.turno;
 
 import edu.fiuba.algo3.modelo.IA.IAVek;
+import edu.fiuba.algo3.modelo.unidad.Mech;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class GeneradorDeFases {
@@ -24,7 +27,8 @@ public class GeneradorDeFases {
         AtaquesAnunciados ataques = new AtaquesAnunciados();
 
         FaseVek faseVek = new FaseVek(ataques, emergencia, ia);
-        FaseJugador faseJugador = new FaseJugador(ataques, emergencia);
+        FaseJugador faseJugador = new FaseJugador(ataques, emergencia, new HashMap<>(), new ArrayList<>() {
+        });
         FaseResolucion faseResolucion = new FaseResolucion(ataques, emergencia);
         FaseEmergencia faseEmergencia = new FaseEmergencia(emergencia);
 
