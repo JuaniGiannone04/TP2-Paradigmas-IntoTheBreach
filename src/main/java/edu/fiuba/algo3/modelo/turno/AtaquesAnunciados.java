@@ -1,10 +1,13 @@
 package edu.fiuba.algo3.modelo.turno;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AtaquesAnunciados {
-    private final List<AtaqueAnunciado> ataques = new ArrayList<>();
+    private final List<AtaqueAnunciado> ataques;
+
+    public AtaquesAnunciados(List<AtaqueAnunciado> ataques){
+        this.ataques = ataques;
+    }
 
     public void registrar(AtaqueAnunciado ataque){
         ataques.add(ataque);
